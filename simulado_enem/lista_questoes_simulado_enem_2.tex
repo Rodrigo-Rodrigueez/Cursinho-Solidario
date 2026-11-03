@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Tipografia: Palatino, versalete, uma cor de destaque (bord\^o)
+% Mesmo pre\^ambulo do primeiro simulado.
+% ---------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[sc,osf]{mathpazo}
+\usepackage{microtype}
+\usepackage[top=2.4cm, bottom=2.6cm, left=2.6cm, right=2.6cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+
+\definecolor{vinho}{RGB}{122, 27, 42}
+\definecolor{grafite}{RGB}{70, 70, 70}
+\hypersetup{colorlinks=true, linkcolor=vinho, urlcolor=vinho}
+
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% ---------------------------------------------------------------
+% Formata\c{c}\~ao das quest\~oes
+% ---------------------------------------------------------------
+\newcommand{\fonte}[1]{{\small\scshape\color{grafite}#1}}
+
+\newenvironment{questao}[2]{%
+  \par\addvspace{1.6em}
+  \needspace{12\baselineskip}
+  {\large\bfseries\color{vinho}Quest\~ao #1}\hfill #2\\[-0.55em]
+  {\color{black!25}\rule{\linewidth}{0.4pt}}
+  \par\nobreak\smallskip
+  % a quest\~ao inteira numa caixa: nunca quebra entre p\'aginas
+  \noindent\begin{minipage}{\linewidth}\setlength{\parskip}{0.45em}%
+}{\end{minipage}\par\addvspace{0.4em}}
+
+\newcommand{\parte}[1]{%
+  \needspace{18\baselineskip}
+  \vspace{1.8em}
+  {\Large\bfseries #1}\\[-0.55em]
+  {\color{black!30}\rule{\linewidth}{0.5pt}}
+  \par\nobreak\smallskip
+}
+
+\newtcolorbox{painel}{blanker, breakable, left=12pt,
+  borderline west={1.4pt}{0pt}{black!30},
+  before skip=11pt, after skip=11pt}
+
+% figura recortada do caderno oficial do INEP
+\newcommand{\figuraoriginal}[2]{%
+  \begin{center}
+    \includegraphics[width=#1]{#2}
+  \end{center}}
+
+% refer\^encia bibliogr\'afica do enunciado, como na prova
+\newcommand{\fontebib}[1]{{\raggedleft\scriptsize\color{grafite}#1\par}}
+
+\setlist[enumerate,1]{label=\textbf{\Alph*)}, leftmargin=2em, nosep}
+
+% ---------------------------------------------------------------
+\begin{document}
+% ---------------------------------------------------------------
+
+\thispagestyle{empty}
+
+{\scshape\color{vinho}cursinho solid\'ario \,\textperiodcentered\, f\'isica}\\[-0.5em]
+{\color{vinho}\rule{\linewidth}{1.6pt}}\\[0.9em]
+{\huge\bfseries Simulado ENEM II}\\[0.35em]
+{\LARGE Movimento, Ondas e Eletricidade}\\[0.7em]
+\hfill {\color{grafite}2026}\\[-0.3em]
+{\color{black!30}\rule{\linewidth}{0.5pt}}
+
+\vspace{0.6em}
+
+
+% ===================================================================
+\parte{Termologia}
+% ===================================================================
+
+\begin{questao}{1}{\fonte{ENEM 2022 \,\textperiodcentered\, caderno amarelo \,\textperiodcentered\, Q129}}
+A varia\c{c}\~ao da incid\^encia de radia\c{c}\~ao solar sobre a superf\'icie da
+Terra resulta em uma varia\c{c}\~ao de temperatura ao longo de um dia
+denominada amplitude t\'ermica. Edifica\c{c}\~oes e pavimenta\c{c}\~oes
+realizadas nas \'areas urbanas contribuem para alterar as amplitudes
+t\'ermicas dessas regi\~oes, em compara\c{c}\~ao com regi\~oes que mant\^em
+suas caracter\'isticas naturais, com presen\c{c}a de vegeta\c{c}\~ao e \'agua,
+j\'a que o calor espec\'ifico do concreto \'e inferior ao da \'agua. Assim,
+parte da avalia\c{c}\~ao do impacto ambiental que a presen\c{c}a de concreto
+proporciona \`as \'areas urbanas consiste em considerar a substitui\c{c}\~ao da
+\'area concretada por um mesmo volume de \'agua e comparar as varia\c{c}\~oes
+de temperatura devido \`a absor\c{c}\~ao da radia\c{c}\~ao solar nas duas
+situa\c{c}\~oes (concretada e alagada). Desprezando os efeitos da
+evapora\c{c}\~ao e considerando que toda a radia\c{c}\~ao \'e absorvida, essa
+avalia\c{c}\~ao pode ser realizada com os seguintes dados:
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcc}
+  \toprule
+  & \'Agua & Concreto \\
+  \midrule
+  Densidade $\left(\dfrac{\text{kg}}{\text{m}^3}\right)$ & 1\,000 & 2\,500 \\[1.2em]
+  Calor espec\'ifico $\left(\dfrac{\text{J}}{\text{g}\,^\circ\text{C}}\right)$ & 4,2 & 0,8 \\[0.6em]
+  \bottomrule
+\end{tabular}}
+\end{center}
+
+\fontebib{ROMERO, M. A. B. et al. \textit{Mudan\c{c}as clim\'aticas e ilhas de
+calor urbanas}. Bras\'ilia: UnB; ETB, 2019 (adaptado).}
+
+A raz\~ao entre as varia\c{c}\~oes de temperatura nas \'areas concretada e
+alagada \'e mais pr\'oxima de
+\begin{enumerate}
+  \item 1,0.
+  \item 2,1.
+  \item 2,5.
+  \item 5,3.
+  \item 13,1.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{Leis de Newton}
+% ===================================================================
+
+\begin{questao}{2}{\fonte{ENEM 2025 \,\textperiodcentered\, caderno amarelo \,\textperiodcentered\, Q118}}
+Para melhorar seu condicionamento f\'isico, um atleta amarra em sua cintura
+uma fita el\'astica presa a um pneu. Isso faz com que ele precise realizar
+um esfor\c{c}o muito maior para conseguir se deslocar. Durante o
+treinamento, o atleta pode estar nas seguintes situa\c{c}\~oes:
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+  \item em repouso;
+  \item movendo-se com velocidade constante;
+  \item acelerado.
+\end{enumerate}
+
+Com rela\c{c}\~ao \`as for\c{c}as que atuam no atleta na situa\c{c}\~ao 3, a
+for\c{c}a de atrito \'e
+\begin{enumerate}
+  \item igual \`a for\c{c}a el\'astica.
+  \item a rea\c{c}\~ao \`a for\c{c}a normal.
+  \item igual \`a for\c{c}a peso do pneu.
+  \item a rea\c{c}\~ao \`a for\c{c}a el\'astica realizada pela fita sobre o
+        atleta.
+  \item a rea\c{c}\~ao \`a for\c{c}a para tr\'as realizada pelos p\'es do
+        atleta sobre o solo.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{Ondulat\'oria}
+% ===================================================================
+
+\begin{questao}{3}{\fonte{ENEM 2024 \,\textperiodcentered\, caderno cinza \,\textperiodcentered\, Q130}}
+Uma ambul\^ancia em alta velocidade com a sirene ligada desloca-se em
+dire\c{c}\~ao a um radar operado por uma pessoa. O radar emite ondas de r\'adio
+com frequ\^encia $f_0$ que s\~ao refletidas pela dianteira da ambul\^ancia,
+retornando para o detector com frequ\^encia $f_r$. A percep\c{c}\~ao do
+operador do radar, em rela\c{c}\~ao ao som emitido pela sirene, \'e de que
+este se altera \`a medida que a ambul\^ancia se aproxima ou se afasta.
+
+Durante a aproxima\c{c}\~ao, como o operador percebe o som da sirene e qual
+\'e a rela\c{c}\~ao entre as frequ\^encias $f_r$ e $f_0$ medidas pelo radar?
+\begin{enumerate}
+  \item Mais grave do que o som emitido e $f_r < f_0$.
+  \item Mais agudo do que o som emitido e $f_r < f_0$.
+  \item Mais agudo do que o som emitido e $f_r = f_0$.
+  \item Mais agudo do que o som emitido e $f_r > f_0$.
+  \item Mais grave do que o som emitido e $f_r > f_0$.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{Conserva\c{c}\~ao da Energia}
+% ===================================================================
+
+\begin{questao}{4}{\fonte{ENEM 2018 \,\textperiodcentered\, caderno azul \,\textperiodcentered\, Q131}}
+Um projetista deseja construir um brinquedo que lance um pequeno cubo ao
+longo de um trilho horizontal, e o dispositivo precisa oferecer a
+op\c{c}\~ao de mudar a velocidade de lan\c{c}amento. Para isso, ele utiliza
+uma mola e um trilho onde o atrito pode ser desprezado, conforme a figura.
+
+\figuraoriginal{0.6\linewidth}{enem2018_q131_mola_trilho}
+
+Para que a velocidade de lan\c{c}amento do cubo seja aumentada quatro
+vezes, o projetista deve
+\begin{enumerate}
+  \item manter a mesma mola e aumentar duas vezes a sua deforma\c{c}\~ao.
+  \item manter a mesma mola e aumentar quatro vezes a sua
+        deforma\c{c}\~ao.
+  \item manter a mesma mola e aumentar dezesseis vezes a sua
+        deforma\c{c}\~ao.
+  \item trocar a mola por outra de constante el\'astica duas vezes maior
+        e manter a deforma\c{c}\~ao.
+  \item trocar a mola por outra de constante el\'astica quatro vezes maior
+        e manter a deforma\c{c}\~ao.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{\'Optica}
+% ===================================================================
+
+\begin{questao}{5}{\fonte{ENEM 2023 \,\textperiodcentered\, caderno amarelo \,\textperiodcentered\, Q92}}
+Informa\c{c}\~oes digitais --- dados --- s\~ao gravadas em discos \'opticos,
+como CD e DVD, na forma de cavidades microsc\'opicas. A grava\c{c}\~ao e a
+leitura \'optica dessas informa\c{c}\~oes s\~ao realizadas por um
+\textit{laser} (fonte de luz monocrom\'atica). Quanto menores as dimens\~oes
+dessas cavidades, mais dados s\~ao armazenados na mesma \'area do disco. O
+fator limitante para a leitura de dados \'e o espalhamento da luz pelo efeito
+de difra\c{c}\~ao, fen\^omeno que ocorre quando a luz atravessa um obst\'aculo
+com dimens\~oes da ordem de seu comprimento de onda. Essa limita\c{c}\~ao
+motivou o desenvolvimento de \textit{lasers} com emiss\~ao em menores
+comprimentos de onda, possibilitando armazenar e ler dados em cavidades cada
+vez menores.
+
+Em qual regi\~ao espectral se situa o comprimento de onda do \textit{laser}
+que otimiza o armazenamento e a leitura de dados em discos de uma mesma
+\'area?
+\begin{enumerate}
+  \item Violeta.
+  \item Azul.
+  \item Verde.
+  \item Vermelho.
+  \item Infravermelho.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{Eletrost\'atica}
+% ===================================================================
+
+\begin{questao}{6}{\fonte{ENEM 2020 \,\textperiodcentered\, caderno amarelo \,\textperiodcentered\, Q112}}
+H\'a muitos mitos em rela\c{c}\~ao a como se proteger de raios, cobrir
+espelhos e n\~ao pegar em facas, garfos e outros objetos met\'alicos, por
+exemplo. Mas, de fato, se houver uma tempestade com raios, alguns cuidados
+s\~ao importantes, como evitar ambientes abertos. Um bom abrigo para
+prote\c{c}\~ao \'e o interior de um autom\'ovel, desde que este n\~ao seja
+convers\'ivel.
+
+\fontebib{OLIVEIRA, A. Raios nas tempestades de ver\~ao. Dispon\'ivel em:
+http://cienciahoje.uol.com.br. Acesso em: 10 dez. 2014 (adaptado).}
+
+Qual o motivo f\'isico da prote\c{c}\~ao fornecida pelos autom\'oveis,
+conforme citado no texto?
+\begin{enumerate}
+  \item Isolamento el\'etrico dos pneus.
+  \item Efeito de para-raios da antena.
+  \item Blindagem pela carca\c{c}a met\'alica.
+  \item Escoamento da \'agua pela lataria.
+  \item Aterramento pelo fio terra da bateria.
+\end{enumerate}
+\end{questao}
+
+
+% ===================================================================
+\parte{Circuitos El\'etricos}
+% ===================================================================
+
+\begin{questao}{7}{\fonte{ENEM 2020 \,\textperiodcentered\, caderno amarelo \,\textperiodcentered\, Q96}}
+Um estudante tem uma fonte de tens\~ao com corrente cont\'inua que opera em
+tens\~ao fixa de 12~V. Como precisa alimentar equipamentos que operam em
+tens\~oes menores, ele emprega quatro resistores de 100 $\Omega$ para
+construir um divisor de tens\~ao. Obt\'em-se este divisor associando os
+resistores, como exibido na figura. Os aparelhos podem ser ligados entre os
+pontos A, B, C, D e E, dependendo da tens\~ao especificada.
+
+\figuraoriginal{0.55\linewidth}{q2020_096_divisor}
+
+Ele tem um equipamento que opera em 9,0 V com uma resist\^encia interna de
+10 k$\Omega$.
+
+Entre quais pontos do divisor de tens\~ao esse equipamento deve ser ligado
+para funcionar corretamente e qual ser\'a o valor da intensidade da
+corrente nele estabelecida?
+\begin{enumerate}
+  \item Entre A e C; 30 mA.
+  \item Entre B e E; 30 mA.
+  \item Entre A e D; 1,2 mA.
+  \item Entre B e E; 0,9 mA.
+  \item Entre A e E; 0,9 mA.
+\end{enumerate}
+\end{questao}
+
+% ===================================================================
+\newpage
+\parte{Gabarito}
+% ===================================================================
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccccccc}
+  \toprule
+  1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+  \midrule
+  B & E & D & B & A & C & D \\
+  \bottomrule
+\end{tabular}}
+\end{center}
+\end{document}

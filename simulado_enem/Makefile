@@ -1,4 +1,4 @@
-DOCS = lista_questoes_simulado_enem
+DOCS = lista_questoes_simulado_enem lista_questoes_simulado_enem_2
 
 .PHONY: all clean
 
