@@ -1,0 +1,1154 @@
+% =========================================================
+% SEGUNDO SIMULADO ENEM 2026 — CURSINHO SOLIDÁRIO
+% Caderno de questões (45 questões), proposta de redação,
+% folha de redação e cartão-resposta.
+% Gabarito em gabarito_simulado_enem_2.tex
+% =========================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\usepackage[top=2.2cm, bottom=2cm, left=1.6cm, right=1.6cm, headheight=14pt, headsep=0.6cm, footskip=0.9cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{url}
+
+\graphicspath{{figuras/}}
+\DeclareMathOperator{\sen}{sen}
+
+% ---------- Cabeçalho e rodapé ----------
+\newcommand{\titulocabecalho}{CADERNO DE QUESTÕES}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries 2º SIMULADO ENEM 2026 \,·\, CURSINHO SOLIDÁRIO}
+\fancyhead[R]{\footnotesize \titulocabecalho}
+\fancyfoot[C]{\scriptsize PÁGINA \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+
+% ---------- Texto ----------
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.8cm}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Questões ----------
+\newcounter{questao}
+\newcommand{\questao}{%
+  \stepcounter{questao}%
+  \par\needspace{6\baselineskip}\vspace{9pt}%
+  \noindent{\large\bfseries QUESTÃO \thequestao}\par
+  \vspace{2pt}\hrule\vspace{6pt}}
+
+% referência bibliográfica alinhada à direita
+\newcommand{\fonte}[1]{\par\vspace{2pt}{\raggedleft\footnotesize #1\par}\vspace{4pt}}
+% rótulo "TEXTO I", "TEXTO II"...
+\newcommand{\rotulo}[1]{\par\vspace{3pt}\noindent{\bfseries #1}\par\vspace{2pt}}
+% título centralizado de texto-base
+\newcommand{\titulotexto}[1]{\par\vspace{2pt}{\centering\bfseries #1\par}\vspace{3pt}}
+
+% letra circulada das alternativas
+\DeclareRobustCommand{\circletra}[1]{\tikz[baseline=(c.base)]\node[draw, circle, line width=0.5pt, inner sep=0pt, minimum size=1.25em, font=\footnotesize](c){#1};}
+\newenvironment{alternativas}
+  {\begin{enumerate}[label=\circletra{\Alph*}, leftmargin=2.1em, labelsep=0.5em, itemsep=2pt, topsep=4pt, parsep=0pt]}
+  {\end{enumerate}}
+
+% figura centralizada dentro da coluna
+\newcommand{\figura}[2]{\par\vspace{4pt}{\centering\includegraphics[width=#1\linewidth]{#2}\par}\vspace{4pt}}
+
+% abertura de cada área do conhecimento
+\newcommand{\area}[2]{%
+  \noindent\rule{\textwidth}{1.2pt}\par\vspace{4pt}
+  {\centering{\Large\bfseries #1}\\[1pt]{\large\bfseries #2}\par}
+  \vspace{2pt}\noindent\rule{\textwidth}{1.2pt}\par\vspace{4pt}}
+
+\begin{document}
+
+% =========================================================
+% CAPA
+% =========================================================
+\thispagestyle{fancy}
+\vspace*{0.8cm}
+\begin{center}
+  {\fontsize{24}{28}\selectfont\bfseries SIMULADO ENEM 2026}\\[6pt]
+  {\Large\bfseries CURSINHO SOLIDÁRIO}\\[4pt]
+  {\large 2º SIMULADO}\\[10pt]
+  \rule{\textwidth}{1.2pt}\\[4pt]
+  {\Large\bfseries CADERNO DE QUESTÕES}\\[2pt]
+  \rule{\textwidth}{1.2pt}\\[6pt]
+  Ciências Humanas \,·\, Ciências da Natureza \,·\, Matemática \,·\, Redação
+\end{center}
+
+\vspace{0.6cm}
+\noindent\textbf{NOME DO(A) ESTUDANTE:} \hrulefill\\[12pt]
+\textbf{DATA:} \hrulefill
+
+\vspace{0.8cm}
+\noindent{\bfseries LEIA COM ATENÇÃO AS INSTRUÇÕES}\par\vspace{2pt}\hrule\vspace{6pt}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=2em, itemsep=5pt]
+  \item Verifique se este caderno contém 45 questões, numeradas de 1 a 45, assim distribuídas:
+    Ciências Humanas e suas Tecnologias, questões 1 a 5; Ciências da Natureza e suas Tecnologias,
+    questões 6 a 25; Matemática e suas Tecnologias, questões 26 a 45. Verifique também se ele contém
+    a PROPOSTA DE REDAÇÃO e a FOLHA DE REDAÇÃO.
+  \item Confira se a quantidade e a ordem das questões do seu caderno estão de acordo com as instruções
+    acima. Caso o caderno esteja incompleto, tenha defeito ou apresente divergência, avise imediatamente
+    o aplicador.
+  \item Para cada uma das questões objetivas, são apresentadas 5 opções, identificadas com as letras
+    A, B, C, D e E. Apenas uma responde corretamente à questão.
+  \item O tempo disponível para a realização da prova será informado pelo aplicador. Reserve tempo
+    suficiente para preencher o CARTÃO-RESPOSTA e para transcrever a redação para a FOLHA DE REDAÇÃO.
+  \item A redação deve ser escrita à caneta, na FOLHA DE REDAÇÃO, em até 30 linhas. Os rascunhos não
+    serão considerados na correção.
+  \item O CARTÃO-RESPOSTA está na última página deste caderno. Preencha-o com caneta esferográfica de
+    tinta preta, cobrindo totalmente o círculo da alternativa escolhida.
+  \item Marque apenas uma opção por questão. Questões com mais de uma marcação ou com rasuras serão
+    anuladas.
+  \item Os rascunhos e as marcações feitas neste caderno não serão considerados na avaliação.
+\end{enumerate}
+
+\vspace{0.5cm}
+\begin{center}\large\bfseries Boa prova!\end{center}
+
+\newpage
+% =========================================================
+% CIÊNCIAS HUMANAS (FILOSOFIA) — QUESTÕES 1 A 5
+% =========================================================
+\area{CIÊNCIAS HUMANAS E SUAS TECNOLOGIAS}{Questões de 1 a 5}
+\begin{multicols}{2}
+
+\questao
+\textit{Não tinha outra filosofia. Nem eu. Não digo que a Universidade me não tivesse ensinado alguma;
+mas eu decorei-lhe só as fórmulas, o vocabulário, o esqueleto. Tratei-a como tratei o latim; embolsei
+três versos de Virgílio, dois de Horácio, uma dúzia de locuções morais e políticas, para as despesas da
+conversação. Tratei-os como tratei a história e a jurisprudência. Colhi de todas as cousas a
+fraseologia, a casca, a ornamentação.}
+\fonte{ASSIS, M. \textit{Memórias póstumas de Brás Cubas}. Belo Horizonte: Autêntica, 1999.}
+
+\noindent A descrição crítica do personagem de Machado de Assis assemelha-se às características dos
+sofistas, contestados pelos filósofos gregos da Antiguidade, porque se mostra alinhada à
+\begin{alternativas}
+  \item elaboração conceitual de entendimentos.
+  \item utilização persuasiva do discurso.
+  \item narração alegórica dos rapsodos.
+  \item investigação empírica da \textit{physis}.
+  \item expressão pictográfica da \textit{pólis}.
+\end{alternativas}
+
+\questao
+A filosofia grega parece começar com uma ideia absurda, com a proposição: a água é a origem e a matriz
+de todas as coisas. Será mesmo necessário deter-nos nela e levá-la a sério? Sim, e por três razões: em
+primeiro lugar, porque essa proposição enuncia algo sobre a origem das coisas; em segundo lugar, porque
+faz sem imagem e fabulação; e enfim, em terceiro lugar, porque nela, embora apenas em estado de
+crisálida, está contido o pensamento: “Tudo é um”. A razão citada em primeiro lugar deixa Tales ainda
+em comunidade com os religiosos e supersticiosos, a segunda o tira dessa sociedade e no-lo mostra como
+investigador da natureza, mas, em virtude da terceira, Tales se torna o primeiro filósofo grego.
+\fonte{NIETZSCHE, F. Crítica moderna. In: \textit{Os pré-socráticos}. São Paulo: Nova Cultural, 1999.}
+
+\noindent Com base no texto e nos conhecimentos sobre Tales e o surgimento da filosofia, considere as
+afirmativas a seguir.
+\begin{enumerate}[label=\Roman*., leftmargin=2em, itemsep=1pt, topsep=3pt]
+  \item Com a proposição sobre a água, Tales reduz a multiplicidade das coisas e fenômenos a um único
+    princípio do qual todas as coisas e fenômenos derivam.
+  \item A proposição de Tales sobre a água compreende a proposição “Tudo é um”.
+  \item A segunda razão pela qual a proposição sobre a água merece ser levada a sério mostra o aspecto
+    filosófico do pensamento de Tales.
+  \item O pensamento de Tales gira em torno do problema fundamental da origem da virtude.
+\end{enumerate}
+\noindent A alternativa que contém todas as afirmativas corretas é:
+\begin{alternativas}
+  \item II e III.
+  \item I e IV.
+  \item I e II.
+  \item I, II e IV.
+  \item I, II e III.
+\end{alternativas}
+
+\questao
+\textit{A alma funciona no meu corpo de maneira maravilhosa. Nele se aloja, certamente, mas sabe bem
+dele escapar: escapa para ver as coisas através da janela dos meus olhos, escapa para sonhar quando
+durmo, para sobreviver quando morro. Minha alma durará muito tempo e mais que muito tempo, quando meu
+corpo vier a apodrecer. Viva minha alma! É meu corpo luminoso, purificado, virtuoso, ágil, móvel,
+tépido, viçoso; é meu corpo liso, castrado, arredondado como uma bolha de sabão.}
+\fonte{FOUCAULT, M. \textit{O corpo utópico, as heterotopias}. São Paulo: n-1 Edições, 2013.}
+
+\noindent Esse texto reforça uma concepção metafísica clássica que remete a um(a)
+\begin{alternativas}
+  \item pressuposto lógico.
+  \item pensamento dicotômico.
+  \item contemplação da natureza.
+  \item raciocínio argumentativo.
+  \item crítica à individualidade.
+\end{alternativas}
+
+\questao
+Conclui-se que nenhuma verdade da fé poderia infirmar uma verdade da razão, ou inversamente. Mas a
+razão humana é fraca\ldots{} deduz-se que, quando a verdade da razão parece contradizer uma verdade da
+fé, podemos estar certos de que a pretensa verdade da razão não é senão um erro e que a discussão mais
+profunda revelará a falsidade.
+\fonte{BRÉHIER, É. \textit{História da filosofia}, p. 135.}
+
+\noindent Considerando o fragmento citado, sobre São Tomás de Aquino, e o pensamento desse filósofo
+acerca da relação entre fé e razão, conclui-se que
+\begin{alternativas}
+  \item a fé e a razão são esferas completamente isoladas, de modo que o progresso científico é
+    indiferente às verdades teológicas.
+  \item a contradição real entre uma verdade da fé e uma da razão é impossível, pois ambas partem de
+    uma mesma matriz divina.
+  \item a fraqueza da razão humana exige que a filosofia seja totalmente descartada e substituída pela
+    revelação divina.
+  \item a razão possui autonomia absoluta para julgar e corrigir os dogmas de fé que pareçam
+    logicamente absurdos.
+  \item a infalibilidade da razão humana permite que o homem corrija os erros históricos contidos nos
+    textos sagrados e derivados da fé.
+\end{alternativas}
+
+\questao
+\figura{0.95}{fil_charge_metodo.png}
+\fonte{Disponível em: www.astropt.org. Acesso em: 15 out. 2026.}
+
+\noindent Com base na charge e nos conhecimentos sobre método científico e método criacionista, é
+correto afirmar que o
+\begin{alternativas}
+  \item método científico aspira à construção de verdades absolutas e invariáveis no espaço e no tempo,
+    motivo pelo qual ele resulta, de modo permanente, na construção de leis sociais gerais.
+  \item pressuposto empírico orienta, em todas as etapas da pesquisa, a construção do método
+    criacionista de análise da vida social.
+  \item método científico é superior ao criacionista porque o primeiro é imune às ideologias e
+    instrumentalizações políticas.
+  \item método criacionista é típico de sociedades menos desenvolvidas economicamente, ao passo que o
+    método científico é característico de organizações sociais industrializadas.
+  \item método científico apoia-se na demonstração permanente das conexões internas que constituem
+    efetivamente o objeto, buscando distinguir, neste, a aparência da essência.
+\end{alternativas}
+
+\end{multicols}
+
+\newpage
+% =========================================================
+% CIÊNCIAS DA NATUREZA — QUESTÕES 6 A 25
+% (biologia, física e química intercaladas)
+% =========================================================
+\area{CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS}{Questões de 6 a 25}
+\begin{multicols}{2}
+
+% --- Q6 · Biologia (Enem 2025)
+\questao
+A quantidade de CO$_2$ na atmosfera da Terra aumentou em 50\%, e a temperatura está agora cerca de
+1,2~\textdegree{}C mais quente em comparação ao século XIX. O ritmo de aumento da temperatura precisa
+diminuir se quisermos evitar as piores consequências das mudanças climáticas. Cientistas afirmam que o
+aquecimento global precisa ser mantido em 1,5~\textdegree{}C até o ano 2100. No entanto, a menos que
+outras ações sejam tomadas, o planeta ainda pode aquecer mais de 2~\textdegree{}C até o final deste
+século. Na prática, os países precisam enfrentar as mudanças climáticas com ações mitigadoras, que
+reduzam tanto as emissões quanto os níveis de CO$_2$ na atmosfera.
+\fonte{Um guia rápido para entender as mudanças climáticas. Disponível em: www.bbc.com.\\
+Acesso em: 6 dez. 2021 (adaptado).}
+
+\noindent Qual ação mitigadora auxilia na remoção desse gás presente na atmosfera, reduzindo seus níveis?
+\begin{alternativas}
+  \item Plantar mais árvores.
+  \item Instalar mais usinas eólicas.
+  \item Ampliar o uso de energia solar.
+  \item Manter os combustíveis fósseis no solo.
+  \item Produzir menos resíduos sólidos urbanos.
+\end{alternativas}
+
+% --- Q7 · Física (Enem 2022)
+\questao
+A variação da incidência de radiação solar sobre a superfície da Terra resulta em uma variação de
+temperatura ao longo de um dia denominada amplitude térmica. Edificações e pavimentações realizadas nas
+áreas urbanas contribuem para alterar as amplitudes térmicas dessas regiões, em comparação com regiões
+que mantêm suas características naturais, com presença de vegetação e água, já que o calor específico
+do concreto é inferior ao da água. Assim, parte da avaliação do impacto ambiental que a presença de
+concreto proporciona às áreas urbanas consiste em considerar a substituição da área concretada por um
+mesmo volume de água e comparar as variações de temperatura devido à absorção da radiação solar nas
+duas situações (concretada e alagada). Desprezando os efeitos da evaporação e considerando que toda a
+radiação é absorvida, essa avaliação pode ser realizada com os seguintes dados:
+
+\begin{center}\small
+\begin{tabular}{lcc}
+  \toprule
+   & \textbf{Água} & \textbf{Concreto} \\
+  \midrule
+  Densidade $\left(\dfrac{\text{kg}}{\text{m}^3}\right)$ & 1\,000 & 2\,500 \\[8pt]
+  Calor específico $\left(\dfrac{\text{J}}{\text{g}\,{}^\circ\text{C}}\right)$ & 4,2 & 0,8 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\fonte{ROMERO, M. A. B. et al. \textit{Mudanças climáticas e ilhas de calor urbanas}.\\
+Brasília: UnB; ETB, 2019 (adaptado).}
+
+\noindent A razão entre as variações de temperatura nas áreas concretada e alagada é mais próxima de
+\begin{alternativas}
+  \item 1,0.
+  \item 2,1.
+  \item 2,5.
+  \item 5,3.
+  \item 13,1.
+\end{alternativas}
+
+% --- Q8 · Química (Enem)
+\questao
+Os pesticidas naturais vêm sendo utilizados no controle de pragas e doenças agrícolas como
+substituintes de pesticidas sintéticos tradicionais, por serem menos nocivos ao ambiente,
+biodegradáveis e minimizarem custos e riscos relativos à lavoura. Por exemplo, os compostos 1 e 2 estão
+envolvidos nas respostas de defesa das plantas. Os grupos funcionais presentes nesses compostos são
+importantes para suas propriedades no controle de pragas.
+\figura{0.92}{qui_pesticidas.png}
+\fonte{PINTO-ZEVALLOS, D. M.; ZARBIN, P. H. G. A química na agricultura: perspectivas para o
+desenvolvimento de tecnologias sustentáveis. \textit{Química Nova}, n. 10, 2013 (adaptado).}
+
+\noindent Qual é a função orgânica correspondente ao grupo funcional comum presente nesses dois compostos?
+\begin{alternativas}
+  \item Ácido carboxílico.
+  \item Cetona.
+  \item Alceno.
+  \item Álcool.
+  \item Fenol.
+\end{alternativas}
+
+% --- Q9 · Biologia (Enem 2020)
+\questao
+Instituições acadêmicas e de pesquisa no mundo estão inserindo genes em genomas de plantas que possam
+codificar produtos de interesse farmacológico. No Brasil, está sendo desenvolvida uma variedade de soja
+com um viricida ou microbicida capaz de prevenir a contaminação pelo vírus causador da aids. Essa
+leguminosa está sendo induzida a produzir a enzima cianovirina-N, que tem eficiência comprovada contra
+o vírus.
+\fonte{OLIVEIRA, M. Remédio na planta. \textit{Pesquisa Fapesp}, n. 206, abr. 2013.}
+
+\noindent A técnica para gerar essa leguminosa é um exemplo de
+\begin{alternativas}
+  \item hibridismo.
+  \item transgenia.
+  \item conjugação.
+  \item terapia gênica.
+  \item melhoramento genético.
+\end{alternativas}
+
+% --- Q10 · Física (Enem 2025)
+\questao
+Para melhorar seu condicionamento físico, um atleta amarra em sua cintura uma fita elástica presa a um
+pneu. Isso faz com que ele precise realizar um esforço muito maior para conseguir se deslocar. Durante
+o treinamento, o atleta pode estar nas seguintes situações:
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=0pt, topsep=2pt]
+  \item em repouso;
+  \item movendo-se com velocidade constante;
+  \item acelerado.
+\end{enumerate}
+\noindent Com relação às forças que atuam no atleta na situação 3, a força de atrito é
+\begin{alternativas}
+  \item igual à força elástica.
+  \item a reação à força normal.
+  \item igual à força peso do pneu.
+  \item a reação à força elástica realizada pela fita sobre o atleta.
+  \item a reação à força para trás realizada pelos pés do atleta sobre o solo.
+\end{alternativas}
+
+% --- Q11 · Química (Unifesp)
+\questao
+Em julho de 2008, a Agência Nacional de Vigilância Sanitária proibiu a comercialização do
+anti-inflamatório Prexige em todo o país. Essa medida deve-se aos diversos efeitos colaterais desse
+medicamento, dentre eles a arritmia, a hipertensão e a hemorragia em usuários. O princípio ativo do
+medicamento é o lumiracoxibe, cuja fórmula estrutural encontra-se representada na figura.
+\figura{0.62}{qui_lumiracoxibe.png}
+
+\noindent Na estrutura do lumiracoxibe, podem ser encontrados os grupos funcionais
+\begin{alternativas}
+  \item ácido carboxílico e amida.
+  \item ácido carboxílico e amina.
+  \item amida e cetona.
+  \item amida e amina.
+  \item amina e cetona.
+\end{alternativas}
+
+% --- Q12 · Biologia (Enem 2024)
+\questao
+\titulotexto{Metabolismo de procariontes}
+O esquema representa a ação de organismos no ciclo do nitrogênio e no ciclo do carbono. Os números
+correspondem a algumas etapas dos dois ciclos distintos.
+\figura{0.78}{bio_ciclo_nitrogenio.png}
+\vspace{-6pt}
+\figura{0.78}{bio_ciclo_carbono.png}
+\fonte{Disponível em: https://pt.khanacademy.org. Acesso em: 27 jun. 2024 (adaptado).}
+
+\noindent Em qual etapa numerada ocorre uma transformação redox como a que ocorre nos procariontes
+nitrificantes?
+\begin{alternativas}
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{alternativas}
+
+% --- Q13 · Física (Enem 2024)
+\questao
+Uma ambulância em alta velocidade com a sirene ligada desloca-se em direção a um radar operado por uma
+pessoa. O radar emite ondas de rádio com frequência $f_0$ que são refletidas pela dianteira da
+ambulância, retornando para o detector com frequência $f_r$. A percepção do operador do radar, em
+relação ao som emitido pela sirene, é de que este se altera à medida que a ambulância se aproxima ou se
+afasta.
+
+\noindent Durante a aproximação, como o operador percebe o som da sirene e qual é a relação entre as
+frequências $f_r$ e $f_0$ medidas pelo radar?
+\begin{alternativas}
+  \item Mais grave do que o som emitido e $f_r < f_0$.
+  \item Mais agudo do que o som emitido e $f_r < f_0$.
+  \item Mais agudo do que o som emitido e $f_r = f_0$.
+  \item Mais agudo do que o som emitido e $f_r > f_0$.
+  \item Mais grave do que o som emitido e $f_r > f_0$.
+\end{alternativas}
+
+% --- Q14 · Química (Enem)
+\questao
+O biodiesel é um biocombustível obtido a partir de fontes renováveis, que surgiu como alternativa ao
+uso do diesel de petróleo para motores de combustão interna. Ele pode ser obtido pela reação entre
+triglicerídeos, presentes em óleos vegetais e gorduras animais, entre outros, e álcoois de baixa massa
+molar, como o metanol ou etanol, na presença de um catalisador, de acordo com a equação química:
+\figura{1.0}{qui_biodiesel.png}
+
+\noindent A função química presente no produto que representa o biodiesel é
+\begin{alternativas}
+  \item éter.
+  \item éster.
+  \item álcool.
+  \item cetona.
+  \item ácido carboxílico.
+\end{alternativas}
+
+% --- Q15 · Biologia (Enem 2023)
+\questao
+\titulotexto{Pais com síndrome de Down}
+A síndrome de Down é uma alteração genética associada à trissomia do cromossomo 21, ou seja, o
+indivíduo possui três cromossomos 21 e não um par, como é normal. Isso ocorre pela união de um gameta
+contendo um cromossomo 21 com um gameta possuidor de dois cromossomos 21. Embora, normalmente, as
+mulheres com a síndrome sejam estéreis, em 2008, no interior de São Paulo, uma delas deu à luz uma
+menina sem a síndrome de Down.
+\fonte{MORENO, T. Três anos após dar à luz, mãe portadora de síndrome de Down revela detalhes de seu
+dia a dia. Disponível em: www.band.uol.com.br. Acesso em: 31 out. 2013 (adaptado).}
+
+\noindent Sabendo disso, um jovem casal, ambos com essa síndrome, procura um médico especialista para
+aconselhamento genético porque querem ter um bebê. O médico informa ao casal que, com relação ao
+cromossomo 21, os zigotos formados serão
+\begin{alternativas}
+  \item todos normais.
+  \item todos tetrassômicos.
+  \item apenas normais ou tetrassômicos.
+  \item apenas trissômicos ou tetrassômicos.
+  \item normais, trissômicos ou tetrassômicos.
+\end{alternativas}
+
+% --- Q16 · Física (Enem 2018)
+\questao
+Um projetista deseja construir um brinquedo que lance um pequeno cubo ao longo de um trilho horizontal,
+e o dispositivo precisa oferecer a opção de mudar a velocidade de lançamento. Para isso, ele utiliza
+uma mola e um trilho onde o atrito pode ser desprezado, conforme a figura.
+\figura{0.9}{fis_mola_trilho.png}
+
+\noindent Para que a velocidade de lançamento do cubo seja aumentada quatro vezes, o projetista deve
+\begin{alternativas}
+  \item manter a mesma mola e aumentar duas vezes a sua deformação.
+  \item manter a mesma mola e aumentar quatro vezes a sua deformação.
+  \item manter a mesma mola e aumentar dezesseis vezes a sua deformação.
+  \item trocar a mola por outra de constante elástica duas vezes maior e manter a deformação.
+  \item trocar a mola por outra de constante elástica quatro vezes maior e manter a deformação.
+\end{alternativas}
+
+% --- Q17 · Química (PUC)
+\questao
+O ciclobutano e o but-2-eno são isômeros
+\begin{alternativas}
+  \item geométricos.
+  \item ópticos.
+  \item de posição.
+  \item de cadeia.
+  \item de compensação.
+\end{alternativas}
+
+% --- Q18 · Biologia (Enem 2020)
+\questao
+Pesquisadores dos Estados Unidos desenvolveram uma nova técnica, que utiliza raios de luz
+infravermelha (invisíveis a olho nu) para destruir tumores. Primeiramente, o paciente recebe uma
+injeção com versões modificadas de anticorpos que têm a capacidade de “grudar” apenas nas células
+cancerosas. Sozinhos, eles não fazem nada contra o tumor. Entretanto, esses anticorpos estão ligados a
+uma molécula, denominada IR700, que funcionará como uma “microbomba”, que irá destruir o câncer. Em
+seguida, o paciente recebe raios infravermelhos. Esses raios penetram no corpo e chegam até a molécula
+IR700, que é ativada e libera uma substância que ataca a célula cancerosa.
+\fonte{Disponível em: http://super.abril.com.br. Acesso em: 13 dez. 2012 (adaptado).}
+
+\noindent Com base nas etapas de desenvolvimento, o nome apropriado para a técnica descrita é
+\begin{alternativas}
+  \item radioterapia.
+  \item cromoterapia.
+  \item quimioterapia.
+  \item fotoimunoterapia.
+  \item terapia magnética.
+\end{alternativas}
+
+% --- Q19 · Física (Enem 2023)
+\questao
+Informações digitais --- dados --- são gravadas em discos ópticos, como CD e DVD, na forma de cavidades
+microscópicas. A gravação e a leitura óptica dessas informações são realizadas por um \textit{laser}
+(fonte de luz monocromática). Quanto menores as dimensões dessas cavidades, mais dados são armazenados
+na mesma área do disco. O fator limitante para a leitura de dados é o espalhamento da luz pelo efeito
+de difração, fenômeno que ocorre quando a luz atravessa um obstáculo com dimensões da ordem de seu
+comprimento de onda. Essa limitação motivou o desenvolvimento de \textit{lasers} com emissão em menores
+comprimentos de onda, possibilitando armazenar e ler dados em cavidades cada vez menores.
+
+\noindent Em qual região espectral se situa o comprimento de onda do \textit{laser} que otimiza o
+armazenamento e a leitura de dados em discos de uma mesma área?
+\begin{alternativas}
+  \item Violeta.
+  \item Azul.
+  \item Verde.
+  \item Vermelho.
+  \item Infravermelho.
+\end{alternativas}
+
+% --- Q20 · Química (ibuprofeno)
+\questao
+Os termos \textit{orto}, \textit{meta} e \textit{para} indicam a posição de dois grupos ligados ao anel
+do benzeno. Quando já existe um grupo ligado ao anel, ele pode influenciar o direcionamento no qual o
+próximo grupo vai se ligar: bem ao lado (\textit{orto}); com um espaço entre dois carbonos do anel
+(\textit{meta}); do lado oposto a um dos ligantes (\textit{para}).
+
+Muitos remédios possuem em sua estrutura básica o anel benzênico, e a posição dos substituintes nesse
+anel pode influenciar diretamente sua ação no organismo. O ibuprofeno (isobutilpropanoicofenólico,
+nomenclatura informal), por exemplo, é um anti-inflamatório não esteroidal cuja atividade está
+relacionada à presença de um grupo substituinte na posição \textit{para} do anel aromático, conforme a
+estrutura a seguir.
+\figura{0.85}{qui_ibuprofeno.png}
+\vspace{-4pt}{\centering\footnotesize Estrutura do ibuprofeno\par}\vspace{4pt}
+
+\noindent No ibuprofeno, qual é o número do carbono do anel aromático ao qual o grupo da posição
+\textit{para} está ligado?
+\begin{alternativas}
+  \item 3
+  \item 2
+  \item 6
+  \item 4
+  \item 5
+\end{alternativas}
+
+% --- Q21 · Biologia (Enem 2021)
+\questao
+Desde a proposição da teoria de seleção natural por Darwin, os seres vivos nunca mais foram olhados da
+mesma forma. No que diz respeito à reprodução de anfíbios anuros, os cientistas já descreveram
+diferentes padrões reprodutivos, como os exemplificados a seguir:
+
+\textbf{Espécie 1} -- As fêmeas produzem cerca de 5\,000 gametas, que são fecundados na água, em lagoas
+temporárias de estação chuvosa. Todo o desenvolvimento embrionário, do ovo à metamorfose, ocorre, nesse
+ambiente, independente dos pais.
+
+\textbf{Espécie 2} -- As fêmeas produzem aproximadamente 200 gametas, que são depositados em poças
+próximas a corpos-d’água. Os embriões são vigiados pelos machos durante boa parte do seu
+desenvolvimento.
+
+\textbf{Espécie 3} -- As fêmeas produzem por volta de 20 gametas, que são fecundados sobre a superfície
+das folhas de plantas cujos galhos estão dispostos acima da superfície de corpos-d’água e aí se
+desenvolvem até a eclosão.
+
+\textbf{Espécie 4} -- As fêmeas produzem poucos gametas que, quando fecundados, são “abocanhados” pelos
+machos. Os embriões se desenvolvem no interior do saco vocal do macho até a metamorfose, quando saem
+através da boca do pai.
+
+\noindent Os padrões descritos evidenciam que
+\begin{alternativas}
+  \item as fêmeas influenciam o comportamento dos machos.
+  \item o cuidado parental é necessário para o desenvolvimento.
+  \item o grau de evolução determina o comportamento reprodutivo.
+  \item o sucesso reprodutivo pode ser garantido por estratégias diferentes.
+  \item o ambiente induz modificação na produção do número de gametas femininos.
+\end{alternativas}
+
+% --- Q22 · Física (Enem 2020)
+\questao
+Há muitos mitos em relação a como se proteger de raios, cobrir espelhos e não pegar em facas, garfos e
+outros objetos metálicos, por exemplo. Mas, de fato, se houver uma tempestade com raios, alguns
+cuidados são importantes, como evitar ambientes abertos. Um bom abrigo para proteção é o interior de um
+automóvel, desde que este não seja conversível.
+\fonte{OLIVEIRA, A. Raios nas tempestades de verão. Disponível em: http://cienciahoje.uol.com.br.\\
+Acesso em: 10 dez. 2014 (adaptado).}
+
+\noindent Qual o motivo físico da proteção fornecida pelos automóveis, conforme citado no texto?
+\begin{alternativas}
+  \item Isolamento elétrico dos pneus.
+  \item Efeito de para-raios da antena.
+  \item Blindagem pela carcaça metálica.
+  \item Escoamento da água pela lataria.
+  \item Aterramento pelo fio terra da bateria.
+\end{alternativas}
+
+% --- Q23 · Química (PUC-RS)
+\questao
+Numere a coluna B, que contém algumas funções orgânicas, de acordo com a coluna A, na qual estão
+citados nomes de compostos orgânicos.
+
+\begin{center}\small
+\begin{tabular}{|l|l|}
+  \hline
+  \textbf{Coluna A} & \textbf{Coluna B} \\
+  \hline
+  1. Benzeno            & (\quad) Éster \\
+  2. Etoxietano         & (\quad) Hidrocarboneto \\
+  3. Metanoato de etila & (\quad) Éter \\
+  4. Propanona          & (\quad) Cetona \\
+  5. Metanal            & (\quad) Aldeído \\
+  \hline
+\end{tabular}
+\end{center}
+
+\noindent A sequência correta dos números da coluna B, de cima para baixo, é
+\begin{alternativas}
+  \item 2 -- 1 -- 3 -- 5 -- 4.
+  \item 3 -- 1 -- 2 -- 4 -- 5.
+  \item 4 -- 3 -- 2 -- 1 -- 5.
+  \item 3 -- 2 -- 5 -- 1 -- 4.
+  \item 2 -- 4 -- 5 -- 1 -- 3.
+\end{alternativas}
+
+% --- Q24 · Física (Enem 2020)
+\questao
+Um estudante tem uma fonte de tensão com corrente contínua que opera em tensão fixa de 12~V. Como
+precisa alimentar equipamentos que operam em tensões menores, ele emprega quatro resistores de
+100~$\Omega$ para construir um divisor de tensão. Obtém-se este divisor associando os resistores, como
+exibido na figura. Os aparelhos podem ser ligados entre os pontos A, B, C, D e E, dependendo da tensão
+especificada.
+\figura{0.95}{fis_divisor_tensao.png}
+
+\noindent Ele tem um equipamento que opera em 9,0~V com uma resistência interna de 10~k$\Omega$.
+
+\noindent Entre quais pontos do divisor de tensão esse equipamento deve ser ligado para funcionar
+corretamente e qual será o valor da intensidade da corrente nele estabelecida?
+\begin{alternativas}
+  \item Entre A e C; 30 mA.
+  \item Entre B e E; 30 mA.
+  \item Entre A e D; 1,2 mA.
+  \item Entre B e E; 0,9 mA.
+  \item Entre A e E; 0,9 mA.
+\end{alternativas}
+
+% --- Q25 · Biologia (Enem 2023)
+\questao
+\titulotexto{Avaliação de substâncias genotóxicas}
+O ensaio de micronúcleos é um teste de avaliação de genotoxicidade que associa a presença de
+micronúcleos (pequenos núcleos que aparecem próximo aos núcleos das células) com lesões genéticas. Os
+micronúcleos são fragmentos de DNA encapsulados, provenientes do fuso mitótico durante a divisão
+celular.
+\fonte{DIAS, V. M. \textit{Micronúcleos em células tumorais}: biologia e implicações para a
+tumorigênese. Dissertação (Mestrado). USP, 2006 (adaptado).}
+
+\noindent Os micronúcleos se originam dos(as)
+\begin{alternativas}
+  \item nucléolos.
+  \item lisossomos.
+  \item ribossomos.
+  \item mitocôndrias.
+  \item cromossomos.
+\end{alternativas}
+
+\end{multicols}
+
+\newpage
+% =========================================================
+% MATEMÁTICA — QUESTÕES 26 A 45
+% =========================================================
+\area{MATEMÁTICA E SUAS TECNOLOGIAS}{Questões de 26 a 45}
+\begin{multicols}{2}
+
+% --- Q26 (Enem 2025)
+\questao
+No atletismo, um grande desafio da prova de 100 metros rasos é a sua conclusão num tempo abaixo da
+marca de referência dos 10,00 segundos. Vários atletas já alcançaram esse feito. Em 2009, o jamaicano
+Usain Bolt estabeleceu o recorde mundial masculino dessa prova, com o tempo de 9,58 segundos.
+
+\noindent Qual é a diferença, em segundo, entre a marca de referência e a marca estabelecida por Usain
+Bolt em 2009?
+\begin{alternativas}
+  \item 0,02
+  \item 0,42
+  \item 0,52
+  \item 1,02
+  \item 1,42
+\end{alternativas}
+
+% --- Q27 (Enem 2025)
+\questao
+Uma empresa de tecnologia vai padronizar a velocidade de conexão de internet que oferece a seus
+clientes em dez cidades. A direção da empresa decide que seu novo padrão de velocidade de referência
+será a mediana dos valores das velocidades de referência de conexões nessas dez cidades. Esses valores,
+em megabyte por segundo (MB/s), são apresentados no quadro:
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|}
+  \hline
+  \textbf{Cidades} & \textbf{Velocidade de referência (MB/s)} \\
+  \hline
+  C1 & 390 \\ \hline
+  C2 & 380 \\ \hline
+  C3 & 320 \\ \hline
+  C4 & 390 \\ \hline
+  C5 & 340 \\ \hline
+  C6 & 380 \\ \hline
+  C7 & 390 \\ \hline
+  C8 & 400 \\ \hline
+  C9 & 350 \\ \hline
+  C10 & 360 \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent A velocidade de referência, em megabyte por segundo, a ser adotada por essa empresa é
+\begin{alternativas}
+  \item 360.
+  \item 370.
+  \item 380.
+  \item 390.
+  \item 400.
+\end{alternativas}
+
+% --- Q28 (Enem 2021)
+\questao
+Em média, um produtor gastava R\$~1\,200,00 por hectare plantado de soja e vendia por R\$~50,00 cada
+saca de 60~kg. Ciente desses valores, um produtor determina a relação do lucro $L$ que obteve em função
+das sacas de 60~kg vendidas. Suponha que ele plantou 10 hectares de soja em sua propriedade, na qual
+colheu $x$ sacas de 60~kg e todas as sacas foram vendidas.
+
+\noindent Qual é a expressão que determina o lucro $L$ em função de $x$ obtido por esse produtor nesse ano?
+\begin{alternativas}
+  \item $L(x) = 50x - 1\,200$
+  \item $L(x) = 50x - 12\,000$
+  \item $L(x) = 50x + 12\,000$
+  \item $L(x) = 500x - 1\,200$
+  \item $L(x) = 1\,200x - 500$
+\end{alternativas}
+
+% --- Q29 (Enem PPL 2022)
+\questao
+O chocolate é um dos alimentos mais apreciados e desejados do mundo. Uma loja especializada nesse
+produto oferece uma promoção para os bombons, que custam R\$~2,00 cada. Cada cliente tem $x\%$ de
+desconto na compra de $x$ bombons. A promoção é válida para a compra de até 40 bombons, ou seja, 40\%
+é o desconto máximo possível. Queremos escrever uma expressão para $V$ em função de $x$, com $x \leq 40$.
+
+\noindent Qual é a expressão do valor $V$, em reais, na compra de $x$ bombons da promoção, por cliente?
+\begin{alternativas}\setlength{\itemsep}{4pt}
+  \item $V = \dfrac{1}{50}x^2$
+  \item $V = 2 - \dfrac{1}{50}x$
+  \item $V = 2x - \dfrac{1}{50}x^2$
+  \item $V = x - \dfrac{1}{100}x^2$
+  \item $V = 2x - \dfrac{1}{100}x$
+\end{alternativas}
+
+% --- Q30 (Enem 2025)
+\questao
+O controle remoto de um carrinho de brinquedo vem equipado com uma tela que ajusta automaticamente a
+escala empregada na exibição de cada deslocamento. As opções a seguir indicam o comprimento na tela e a
+escala associada a cinco deslocamentos:
+\figura{1.0}{mat_escalas.png}
+
+\noindent A opção que indica o deslocamento de maior comprimento real realizado pelo carrinho de
+brinquedo é
+\begin{alternativas}
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{alternativas}
+
+% --- Q31 (Enem 2015)
+\questao
+Um estudante utiliza uma estufa para armazenar bactérias. A temperatura no interior dessa estufa, em
+graus Celsius, é dada pela expressão $T(h) = -h^2 + 22h - 85$, em que $h$ representa as horas do dia.
+Sabe-se que o número de bactérias é o maior possível quando a estufa atinge sua temperatura máxima.
+Considere a tabela de classificação das temperaturas:
+
+\begin{center}\small
+\begin{tabular}{|c|c|}
+  \hline
+  \textbf{Intervalos de temperatura (\textdegree{}C)} & \textbf{Classificação} \\
+  \hline
+  $T < 0$            & Muito baixa \\ \hline
+  $0 \leq T \leq 17$ & Baixa \\ \hline
+  $17 < T < 30$      & Média \\ \hline
+  $30 \leq T \leq 43$ & Alta \\ \hline
+  $T > 43$           & Muito alta \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent Quando o estudante obtém o maior número possível de bactérias, a temperatura no interior da
+estufa está classificada como
+\begin{alternativas}
+  \item muito baixa.
+  \item baixa.
+  \item média.
+  \item alta.
+  \item muito alta.
+\end{alternativas}
+
+% --- Q32 (UFMS)
+\questao
+Considere os polinômios $m$, $n$ e $t$ de graus 3, 5 e 7, respectivamente.
+
+\noindent Analisando as operações algébricas com esses polinômios, a afirmação correta quanto ao grau
+do polinômio resultante é:
+\begin{alternativas}
+  \item $n \cdot m - t$ tem grau 9.
+  \item $m + n + t$ tem grau 8.
+  \item $m \cdot n + t$ tem grau 15.
+  \item $t - (m + n)$ tem grau 1.
+  \item $t^2 - m \cdot n$ tem grau 14.
+\end{alternativas}
+
+% --- Q33 (Enem 2023)
+\questao
+O gerente de uma fábrica pretende comparar a evolução das vendas de dois produtos similares (I e II).
+Para isso, verificou o número de unidades vendidas em cada mês de abril a junho:
+
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|}
+  \hline
+  \textbf{Produto} & \textbf{\shortstack{Vendas\\em abril}} & \textbf{\shortstack{Vendas\\em maio}}
+    & \textbf{\shortstack{Vendas\\em junho}} \\
+  \hline
+  I  & 80  & 90  & 100 \\ \hline
+  II & 190 & 170 & 150 \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent Suponha que a variação mensal das vendas dos produtos I e II se manteve em progressão
+aritmética nos meses seguintes.
+
+\noindent Em qual mês as vendas do produto I superaram pela primeira vez as vendas do produto II?
+\begin{alternativas}
+  \item Julho.
+  \item Agosto.
+  \item Setembro.
+  \item Outubro.
+  \item Novembro.
+\end{alternativas}
+
+% --- Q34 (Unicamp 2018)
+\questao
+Sejam $a$ e $b$ números reais tais que a matriz
+\[
+  A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}
+\]
+satisfaz a equação $A^2 = aA + bI$, em que $I$ é a matriz identidade de ordem 2. Logo, o produto $ab$
+é igual a
+\begin{alternativas}
+  \item $-2$.
+  \item $-1$.
+  \item $1$.
+  \item $2$.
+  \item $4$.
+\end{alternativas}
+
+% --- Q35
+\questao
+Em um triângulo retângulo $ABC$, com ângulo reto em $B$, a altura relativa à hipotenusa $AC$ divide o
+segmento $AC$ nos trechos $AD = 4$~cm e $DC = 9$~cm.
+
+\noindent A área do triângulo $ABC$, em centímetro quadrado, é igual a
+\begin{alternativas}
+  \item 26.
+  \item 36.
+  \item 39.
+  \item 52.
+  \item 78.
+\end{alternativas}
+
+% --- Q36
+\questao
+Dentre todos os retângulos cujo perímetro é igual a 40~cm, aquele que possui a maior área possível tem
+área igual a
+\begin{alternativas}
+  \item 50~cm$^2$.
+  \item 80~cm$^2$.
+  \item 96~cm$^2$.
+  \item 100~cm$^2$.
+  \item 120~cm$^2$.
+\end{alternativas}
+
+% --- Q37
+\questao
+Em uma comissão formada por 8 pessoas, deseja-se escolher um presidente, um vice-presidente e um
+secretário. De quantas maneiras distintas essa escolha pode ser feita, sabendo que nenhuma pessoa pode
+ocupar mais de um cargo?
+\begin{alternativas}
+  \item 24
+  \item 56
+  \item 336
+  \item 512
+  \item 6\,720
+\end{alternativas}
+
+% --- Q38
+\questao
+Para $x \in [0, 2\pi]$, o número de soluções reais da equação trigonométrica
+$\sen(x) = \dfrac{\sqrt{3}}{2}$ é igual a
+\begin{alternativas}
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 0.
+\end{alternativas}
+
+% --- Q39
+\questao
+O raio de um círculo aumenta em 20\%. O percentual de aumento correspondente na área desse círculo é
+igual a
+\begin{alternativas}
+  \item 20\%.
+  \item 40\%.
+  \item 44\%.
+  \item 48\%.
+  \item 50\%.
+\end{alternativas}
+
+% --- Q40 (Enem 2023)
+\questao
+Um recipiente cilíndrico reto, com raio da base medindo 6~cm e altura de 20~cm, contém água até a
+altura de 10~cm. Uma esfera maciça de metal é totalmente submersa no recipiente, fazendo com que o
+nível da água suba 4~cm sem transbordar.
+
+\noindent Considerando $\pi = 3$, o volume dessa esfera, em centímetro cúbico, é igual a
+\begin{alternativas}
+  \item 144.
+  \item 288.
+  \item 432.
+  \item 576.
+  \item 720.
+\end{alternativas}
+
+% --- Q41
+\questao
+Um cubo de aresta $a$ teve sua aresta aumentada em 50\%. O percentual de aumento na área total da
+superfície desse cubo é igual a
+\begin{alternativas}
+  \item 50\%.
+  \item 100\%.
+  \item 125\%.
+  \item 150\%.
+  \item 200\%.
+\end{alternativas}
+
+% --- Q42 (Enem 2022)
+\questao
+Uma caixa de sapatos sem tampa possui o formato de um paralelepípedo retângulo com dimensões internas
+de 30~cm de comprimento, 20~cm de largura e 12~cm de altura. Deseja-se forrar todo o interior dessa
+caixa (fundo e as quatro paredes laterais) com papel adesivo.
+
+\noindent A quantidade mínima de papel adesivo, em centímetro quadrado, necessária para forrar o
+interior da caixa é
+\begin{alternativas}
+  \item 600.
+  \item 1\,200.
+  \item 1\,800.
+  \item 2\,280.
+  \item 2\,520.
+\end{alternativas}
+
+% --- Q43 (Enem 2023)
+\questao
+As receitas anuais obtidas por uma indústria no período de 2014 a 2021, em milhão de reais, foram
+registradas, por pontos, em um gráfico. Nele, também está representada a reta que descreve a tendência
+de evolução das receitas. Essa reta pode ser utilizada para estimar as receitas dos anos seguintes.
+\figura{0.85}{mat_receitas.png}
+
+\noindent A estimativa da receita, em milhão de reais, dessa indústria, para o ano de 2026, obtida a
+partir dessa reta de tendência, é
+\begin{alternativas}
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+\end{alternativas}
+
+% --- Q44 (Enem 2024)
+\questao
+Em 2017, foram publicados os resultados de uma pesquisa sobre a distância média preferida entre pessoas
+“estranhas”, “conhecidas” e “amigas”, dependendo do local onde vivem, conforme apresentado.
+\figura{0.9}{mat_distancias.png}
+\fonte{SOROKOWSKA, A. et al. Preferred Interpersonal Distances: a Global Comparison.\\
+\textit{J. Cross-Cultural Psychol.}, n. 48, 2017 (adaptado).}
+
+\noindent Dentre os locais considerados no gráfico, os que apresentam as menores distâncias médias
+preferidas entre “estranhos”, “conhecidos” e “amigos” são, respectivamente,
+\begin{alternativas}
+  \item China, Índia e China.
+  \item Argentina, Argentina e Noruega.
+  \item Noruega, Argentina e Argentina.
+  \item Nigéria, Nigéria e México.
+  \item China, Índia e Nigéria.
+\end{alternativas}
+
+% --- Q45 (UTFPR 2025)
+\questao
+Uma fabricante de caixas de papelão deseja fabricar caixas sem tampa, em formato de paralelepípedo, a
+partir de folhas de papelão quadradas de 20 centímetros de lado. Para confeccionar as caixas, será
+retirado de cada “canto” da folha um quadrado de lado $x$ centímetros. Depois os lados serão dobrados e
+colados, formando a caixa:
+\figura{0.6}{mat_caixa.png}
+
+\noindent A fábrica desconsidera a espessura do papelão. Para que a caixa possua uma capacidade de
+500~mL, podemos afirmar que
+\begin{alternativas}
+  \item não existe $x$ real que seja solução para o problema.
+  \item não existe $x$ real positivo que seja solução para o problema.
+  \item existe um único $x$ real positivo que seja solução para o problema.
+  \item existem exatamente duas soluções positivas para $x$ que são solução do problema.
+  \item existem exatamente três soluções positivas para $x$ que são solução do problema.
+\end{alternativas}
+
+\end{multicols}
+
+\newpage
+% =========================================================
+% PROPOSTA DE REDAÇÃO
+% =========================================================
+\renewcommand{\titulocabecalho}{REDAÇÃO}
+\area{PROPOSTA DE REDAÇÃO}{}
+
+\noindent{\bfseries INSTRUÇÕES PARA A REDAÇÃO}\par\vspace{2pt}\hrule\vspace{6pt}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=2em, itemsep=3pt]
+  \item O rascunho da redação deve ser feito no espaço apropriado.
+  \item O texto definitivo deve ser escrito à tinta preta, na FOLHA DE REDAÇÃO, em até 30 linhas.
+  \item A redação que apresentar cópia do texto motivador ou de trechos do Caderno de Questões terá o
+    número de linhas copiadas desconsiderado para efeito de correção.
+  \item Receberá nota zero, em qualquer das situações expressas a seguir, a redação que:
+    \begin{itemize}[label=--, leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+      \item tiver até 7 (sete) linhas escritas, sendo considerada “texto insuficiente”;
+      \item fugir ao tema ou não atender ao tipo dissertativo-argumentativo;
+      \item apresentar parte do texto deliberadamente desconectada do tema proposto;
+      \item apresentar nome, assinatura, rubrica ou outras formas de identificação no espaço destinado
+        ao texto.
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.5cm}
+\noindent{\bfseries TEXTO MOTIVADOR}\par\vspace{4pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parindent}{1.5em}\vspace{6pt}
+  \hspace*{1.5em}O Artigo 227 da Constituição Federal de 1988 estabelece como dever da família, da
+  sociedade e do Estado assegurar, com absoluta prioridade, os direitos de crianças e adolescentes,
+  protegendo-os de qualquer forma de negligência, exploração ou violência. Entretanto, a efetivação
+  desse princípio ainda enfrenta obstáculos no cenário contemporâneo, especialmente diante dos desafios
+  para a proteção de crianças e adolescentes no ambiente digital. Embora a criação do Estatuto Digital
+  da Criança e do Adolescente (ECA Digital), instituído pela Lei Felca nº 15.211/2025, represente um
+  avanço legislativo, a exposição desse público a riscos na internet evidencia a necessidade de
+  fortalecer a fiscalização e a responsabilização das plataformas digitais, bem como ampliar o
+  letramento digital no ambiente familiar. Nesse contexto, torna-se necessário discutir os entraves à
+  efetivação da segurança infantojuvenil no espaço virtual.
+  \vspace{6pt}}}
+
+\vspace{0.6cm}
+\noindent{\bfseries PROPOSTA}\par\vspace{4pt}
+A partir da leitura do texto motivador e com base nos conhecimentos construídos ao longo de sua
+formação, redija um texto dissertativo-argumentativo em modalidade escrita formal da língua portuguesa
+sobre o tema \textbf{“Desafios para a proteção de crianças e adolescentes no ambiente digital no
+Brasil”}, apresentando proposta de intervenção que respeite os direitos humanos. Selecione, organize e
+relacione, de forma coerente e coesa, argumentos e fatos para defesa de seu ponto de vista.
+
+% 30 linhas numeradas (rascunho e folha definitiva)
+\newcommand{\linhasredacao}{%
+  \noindent\begin{tikzpicture}
+    \def\passo{0.66}
+    \draw[line width=0.8pt] (0,0) rectangle (\textwidth,-30*\passo-0.3);
+    \draw[line width=0.5pt] (0.8,0) -- (0.8,-30*\passo-0.3);
+    \foreach \i in {1,...,30} {
+      \node[font=\footnotesize] at (0.4,-\i*\passo+0.12) {\i};
+      \draw[gray!70] (0.8,-\i*\passo) -- (\textwidth,-\i*\passo);
+    }
+  \end{tikzpicture}}
+
+% =========================================================
+% RASCUNHO DA REDAÇÃO
+% =========================================================
+\newpage
+\renewcommand{\titulocabecalho}{RASCUNHO DA REDAÇÃO}
+\begin{center}
+  {\LARGE\bfseries RASCUNHO DA REDAÇÃO}\\[2pt]
+  {\small (não será considerado na correção)}
+\end{center}
+\vspace{4pt}
+\linhasredacao
+
+% =========================================================
+% FOLHA DE REDAÇÃO
+% =========================================================
+\newpage
+\renewcommand{\titulocabecalho}{FOLHA DE REDAÇÃO}
+\begin{center}
+  {\LARGE\bfseries FOLHA DE REDAÇÃO}\\[2pt]
+  2º SIMULADO ENEM 2026 \,·\, CURSINHO SOLIDÁRIO
+\end{center}
+\vspace{2pt}
+\noindent\textbf{NOME:} \hrulefill\\[6pt]
+\textbf{DATA:} \hrulefill\\[6pt]
+\textbf{TEMA:} Desafios para a proteção de crianças e adolescentes no ambiente digital no Brasil
+\vspace{6pt}
+
+\linhasredacao
+
+% =========================================================
+% CARTÃO-RESPOSTA (última página)
+% =========================================================
+\newpage
+\renewcommand{\titulocabecalho}{CARTÃO-RESPOSTA}
+\newcommand{\bolinhas}{\circletra{A}\;\circletra{B}\;\circletra{C}\;\circletra{D}\;\circletra{E}}
+\newcommand{\linhacr}[1]{\textbf{#1} & \bolinhas}
+\newcommand{\faixa}[1]{%
+  \par\vspace{8pt}\noindent\colorbox{gray!25}{\makebox[\dimexpr\textwidth-2\fboxsep\relax][c]{\bfseries\small #1}}\par\vspace{4pt}}
+\renewcommand{\arraystretch}{1.55}
+
+\begin{center}
+  {\LARGE\bfseries CARTÃO-RESPOSTA}\\[2pt]
+  2º SIMULADO ENEM 2026 \,·\, CURSINHO SOLIDÁRIO
+\end{center}
+\noindent\textbf{NOME:} \hrulefill\\[8pt]
+\textbf{DATA:} \hrulefill\\[8pt]
+{\small\textbf{Instruções:} use caneta esferográfica de tinta preta e cubra totalmente o círculo da
+alternativa escolhida. Marque apenas uma alternativa por questão; marcações duplas ou rasuradas serão
+anuladas.}
+
+\faixa{CIÊNCIAS HUMANAS E SUAS TECNOLOGIAS \,·\, 1 a 5}
+\begin{center}
+\begin{tabular}{rl}
+  \linhacr{01} \\ \linhacr{02} \\ \linhacr{03} \\ \linhacr{04} \\ \linhacr{05} \\
+\end{tabular}
+\end{center}
+
+\faixa{CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS \,·\, 6 a 25}
+\begin{center}
+\begin{tabular}{rl@{\hspace{2.5cm}}rl}
+  \linhacr{06} & \linhacr{16} \\ \linhacr{07} & \linhacr{17} \\ \linhacr{08} & \linhacr{18} \\ \linhacr{09} & \linhacr{19} \\
+  \linhacr{10} & \linhacr{20} \\ \linhacr{11} & \linhacr{21} \\ \linhacr{12} & \linhacr{22} \\ \linhacr{13} & \linhacr{23} \\
+  \linhacr{14} & \linhacr{24} \\ \linhacr{15} & \linhacr{25} \\
+\end{tabular}
+\end{center}
+
+\faixa{MATEMÁTICA E SUAS TECNOLOGIAS \,·\, 26 a 45}
+\begin{center}
+\begin{tabular}{rl@{\hspace{2.5cm}}rl}
+  \linhacr{26} & \linhacr{36} \\ \linhacr{27} & \linhacr{37} \\ \linhacr{28} & \linhacr{38} \\ \linhacr{29} & \linhacr{39} \\
+  \linhacr{30} & \linhacr{40} \\ \linhacr{31} & \linhacr{41} \\ \linhacr{32} & \linhacr{42} \\ \linhacr{33} & \linhacr{43} \\
+  \linhacr{34} & \linhacr{44} \\ \linhacr{35} & \linhacr{45} \\
+\end{tabular}
+\end{center}
+
+\end{document}
