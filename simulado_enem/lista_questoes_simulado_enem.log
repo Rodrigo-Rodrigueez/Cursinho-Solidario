@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.7.20)  29 SEP 2026 13:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.7.20)  29 SEP 2026 14:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -895,32 +895,37 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 8.33606pt on input line 113.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 6.25204pt on input line 113.
+<figuras/q2013_065_ola.png, id=7, 260.172pt x 113.223pt>
+File: figuras/q2013_065_ola.png Graphic file (type png)
+<use figuras/q2013_065_ola.png>
+Package pdftex.def Info: figuras/q2013_065_ola.png  used on input line 122.
+(pdftex.def)             Requested size: 224.77661pt x 97.82423pt.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/base/8r.enc}] [2]
-<figuras/q2007_057_mochila.png, id=41, 224.037pt x 166.221pt>
+/enc/dvips/base/8r.enc}] [2 <./figuras/q2013_065_ola.png (PNG copy)>] [3]
+<figuras/q2007_057_mochila.png, id=51, 224.037pt x 166.221pt>
 File: figuras/q2007_057_mochila.png Graphic file (type png)
 <use figuras/q2007_057_mochila.png>
-Package pdftex.def Info: figuras/q2007_057_mochila.png  used on input line 212.
+Package pdftex.def Info: figuras/q2007_057_mochila.png  used on input line 216.
 
 (pdftex.def)             Requested size: 359.64394pt x 266.83655pt.
-<figuras/q2007_057_esquema.png, id=42, 144.54pt x 62.634pt>
+<figuras/q2007_057_esquema.png, id=52, 144.54pt x 62.634pt>
 File: figuras/q2007_057_esquema.png Graphic file (type png)
 <use figuras/q2007_057_esquema.png>
-Package pdftex.def Info: figuras/q2007_057_esquema.png  used on input line 221.
+Package pdftex.def Info: figuras/q2007_057_esquema.png  used on input line 225.
 
 (pdftex.def)             Requested size: 224.77661pt x 97.40852pt.
- [3] [4 <./figuras/q2007_057_mochila.png (PNG copy)> <./figuras/q2007_057_esque
-ma.png (PNG copy)>]
-<figuras/q2023_130_caminhao.png, id=61, 248.127pt x 109.6095pt>
+ [4 <./figuras/q2007_057_mochila.png (PNG copy)> <./figuras/q2007_057_esquema.p
+ng (PNG copy)>]
+<figuras/q2023_130_caminhao.png, id=62, 248.127pt x 109.6095pt>
 File: figuras/q2023_130_caminhao.png Graphic file (type png)
 <use figuras/q2023_130_caminhao.png>
-Package pdftex.def Info: figuras/q2023_130_caminhao.png  used on input line 252
+Package pdftex.def Info: figuras/q2023_130_caminhao.png  used on input line 256
 .
 (pdftex.def)             Requested size: 278.7208pt x 123.12471pt.
- [5 <./figuras/q2023_130_caminhao.png (PNG copy)>]
-[6] (./lista_questoes_simulado_enem.aux)
+ [5 <./figuras/q2023_130_caminhao.png (PNG copy)>] [6] (./lista_questoes_simula
+do_enem.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -934,23 +939,23 @@ anged.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 28329 strings out of 469495
- 545653 string characters out of 5470098
- 1006845 words of memory out of 5000000
- 56238 multiletter control sequences out of 15000+600000
+ 28341 strings out of 469495
+ 545989 string characters out of 5470098
+ 1003845 words of memory out of 5000000
+ 56250 multiletter control sequences out of 15000+600000
  686320 words of font info for 267 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
- 116i,6n,121p,1025b,486s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 116i,6n,121p,1025b,483s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/font
 s/type1/public/fpl/fplbj8a.pfb></usr/share/texmf-dist/fonts/type1/public/fpl/fp
 lrc8a.pfb></usr/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/shar
 e/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texmf-dist/fonts/t
 ype1/urw/palatino/uplri8a.pfb>
-Output written on lista_questoes_simulado_enem.pdf (6 pages, 421490 bytes).
+Output written on lista_questoes_simulado_enem.pdf (6 pages, 447397 bytes).
 PDF statistics:
- 119 PDF objects out of 1000 (max. 8388607)
+ 120 PDF objects out of 1000 (max. 8388607)
  93 compressed objects within 1 object stream
  42 named destinations out of 1000 (max. 500000)
- 85020 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 85025 words of extra memory for PDF output out of 89155 (max. 10000000)
 

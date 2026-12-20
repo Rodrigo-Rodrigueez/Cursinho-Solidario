@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aula5-slides",
+      "runtimeExecutable": "/home/rodrigo/.local/bin/python3.11",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "Aula5"],
+      "port": 8765
+    }
+  ]
+}

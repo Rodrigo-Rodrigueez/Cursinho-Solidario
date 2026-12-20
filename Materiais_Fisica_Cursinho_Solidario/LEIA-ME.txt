@@ -1,0 +1,9 @@
+Materiais de Física — Cursinho Solidário
+
+Cada pasta corresponde a uma aula, na ordem em que foram dadas:
+  Plano_de_Aula ............ roteiro do professor, em blocos com tempo
+  Notas_de_Aula ............ apostila para os alunos
+  Lista_de_Questoes ........ exercícios estilo ENEM (com gabarito e resoluções ao final)
+  Slides ................... apresentação usada em sala
+  Slides_Interativos.html .. mesma apresentação com simulações (abrir no navegador)
+  Videos_Recomendados ...... vídeos selecionados, com QR codes

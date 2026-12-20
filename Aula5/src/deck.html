@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eletrostática e Eletrodinâmica</title>
+<!--
+  Deck da aula 5 (eletrostatica e eletrodinamica), no mesmo molde do
+  deck da aula 4. ARQUIVO GERADO por montar.py a partir de src/. Edite
+  src/ e rode `make` nesta pasta; nao edite slides_eletricidade.html na mao.
+
+  Palco fixo de 1600x900 px escalado por JS. Setas / espaco / clique
+  avancam; a URL aceita #12 para abrir direto na prancha 12 e
+  #imprimir para a versao de impressao (todas as pranchas, todos os
+  passos revelados), usada para gerar o PDF.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap">
+<style>
+/* ---------------------------------------------------------------
+   CIANOTIPIA. A cianotipia e uma impressao feita pela propria luz;
+   as pranchas imitam um atlas de fisica em azul-da-prussia. Um so
+   acento quente (laser) para o raio de luz e para o que importa.
+   --------------------------------------------------------------- */
+:root{
+  color-scheme: dark;
+  --prussia:#123a63;          /* chao das pranchas */
+  --prussia-fundo:#0b2745;    /* paineis das figuras */
+  --prussia-borda:#2b5680;
+  --folha:#eef3f6;            /* texto principal; folha das questoes */
+  --folha-2:#b9cde0;          /* texto secundario */
+  --traco:#8fb3d4;            /* reticula, eixos, frentes de onda */
+  --laser:#ff6a3d;            /* acento; tambem a carga positiva */
+  --neg:#5fd3ff;              /* eletron e carga negativa */
+  --tinta:#0f1b24;            /* texto sobre a folha */
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#061a2e;overflow:hidden}
+body{font-family:var(--sans);color:var(--folha)}
+
+#stage{
+  position:absolute;top:0;left:0;width:1600px;height:900px;
+  transform-origin:top left;background:var(--prussia);overflow:hidden;
+}
+/* grao de papel: a cianotipia nunca e um azul chapado */
+#stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.045), transparent 60%),
+    radial-gradient(80% 70% at 90% 100%, rgba(0,0,0,.22), transparent 70%);
+}
+
+.slide{
+  position:absolute;inset:0;z-index:1;
+  padding:40px 64px 0;
+  display:none;flex-direction:column;
+}
+.slide.on{display:flex}
+
+/* --- cabecalho: rotulo do bloco em mono, titulo em serifa --- */
+.cab{display:flex;align-items:baseline;gap:28px;flex:none;margin-bottom:22px}
+.cab .bloco{
+  font-family:var(--mono);font-size:17px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--traco);white-space:nowrap;
+}
+.cab h2{
+  font-family:var(--serif);font-weight:400;font-size:50px;line-height:1.05;margin:0;
+  color:var(--folha);text-wrap:balance;letter-spacing:-.005em;
+}
+.cab h2 em{font-style:normal;color:var(--laser)}
+
+/* --- rodape --- */
+.rod{
+  position:absolute;left:64px;right:64px;bottom:0;height:40px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:15px;letter-spacing:.08em;color:var(--folha-2);
+  border-top:1px solid rgba(143,179,212,.22);
+}
+.rod .n{font-variant-numeric:tabular-nums}
+
+/* --- prancha: figura grande + coluna de legenda --- */
+.prancha{
+  flex:1;min-height:0;margin-bottom:58px;
+  display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:44px;
+}
+.prancha.larga{grid-template-columns:minmax(0,1fr) 380px}
+.fig{
+  position:relative;margin:0;min-width:0;min-height:0;
+  background-color:var(--prussia-fundo);
+  background-image:
+    linear-gradient(rgba(143,179,212,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143,179,212,.07) 1px, transparent 1px);
+  background-size:40px 40px;
+  border:1px solid var(--prussia-borda);
+  overflow:hidden;
+}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig .lbl3d{
+  position:absolute;transform:translate(-50%,-100%);pointer-events:none;
+  font-family:var(--mono);font-size:16px;color:var(--folha);white-space:nowrap;
+  padding:2px 8px;background:rgba(11,39,69,.78);border:1px solid rgba(143,179,212,.35);
+}
+/* etiqueta de valores da cena, no canto: informacao, nao enfeite */
+.val{
+  position:absolute;top:16px;left:16px;z-index:3;
+  font-family:var(--mono);font-size:18px;line-height:1.5;color:var(--folha);
+  background:rgba(11,39,69,.85);padding:7px 13px;border-left:3px solid var(--laser);
+  font-variant-numeric:tabular-nums;white-space:pre;
+}
+.val:empty{display:none}
+/* quadro de sonda (cuba): as duas ondas e a soma no ponto marcado */
+.fig canvas.sonda{
+  position:absolute;inset:auto 16px 66px auto;width:360px;height:190px;z-index:3;
+  background:rgba(11,39,69,.9);border:1px solid rgba(143,179,212,.4);
+}
+
+/* controles dentro da figura */
+.ctl{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:3;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+}
+.ctl button{
+  font-family:var(--mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--folha);background:rgba(11,39,69,.85);border:1px solid var(--traco);
+  padding:7px 14px;cursor:pointer;
+}
+.ctl button:hover{background:rgba(143,179,212,.18)}
+.ctl button.sel{background:var(--folha);color:var(--tinta);border-color:var(--folha)}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid var(--laser);outline-offset:2px}
+.ctl label{
+  display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:16px;
+  color:var(--folha-2);background:rgba(11,39,69,.85);padding:5px 12px;
+}
+.ctl input[type=range]{width:190px;accent-color:var(--laser)}
+.ctl .sp{flex:1}
+
+/* --- legenda --- */
+.leg{display:flex;flex-direction:column;gap:18px;min-width:0;padding-top:2px}
+.leg p{margin:0;font-size:25px;line-height:1.42;color:var(--folha)}
+.leg .ideia{font-size:30px;line-height:1.3;font-weight:600;text-wrap:balance}
+.leg .ideia em{font-style:normal;color:var(--laser)}
+.leg b{font-weight:700;color:var(--folha)}
+.leg .sec{color:var(--folha-2)}
+.leg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.leg li{font-size:24px;line-height:1.35;padding-left:26px;position:relative}
+.leg li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--traco)}
+
+.formula{
+  font-family:var(--serif);font-size:52px;line-height:1.1;color:var(--folha);
+  padding:14px 0 12px;border-top:1px solid rgba(143,179,212,.35);border-bottom:1px solid rgba(143,179,212,.35);
+  text-align:center;white-space:nowrap;
+}
+.formula.m{font-size:40px}
+.formula .k{color:var(--laser)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.08}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 6px 2px}
+.frac>span:last-child{padding:2px 6px 0}
+sub,sup{font-size:.6em;line-height:0}
+
+/* legenda de variaveis: aparece sob toda formula nova */
+.vars{
+  display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:baseline;
+  font-size:20px;padding:10px 0 0;
+}
+.vars .s{font-family:var(--serif);font-size:24px;color:var(--laser);white-space:nowrap}
+.vars .u{font-family:var(--mono);font-size:17px;color:var(--folha-2);white-space:nowrap;text-align:right}
+
+.nota{font-size:20px !important;line-height:1.4 !important;color:var(--folha-2) !important}
+.nota b{color:var(--folha) !important}
+.cuidado{
+  font-size:22px !important;line-height:1.38 !important;padding:12px 16px;
+  border:1px solid var(--laser);color:var(--folha) !important;
+}
+.cuidado::before{
+  content:"pegadinha";display:block;font-family:var(--mono);font-size:14px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--laser);margin-bottom:4px;
+}
+
+/* passos revelados um a um */
+[data-step]{visibility:hidden;opacity:0}
+[data-step].vis{visibility:visible;opacity:1}
+
+/* --- capa --- */
+.slide.capa{padding:0}
+.capa .fig{position:absolute;inset:0;border:0;background-image:none;background-color:transparent}
+.capa .txt{position:absolute;left:96px;bottom:108px;z-index:2;max-width:980px}
+.capa .kick{font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--traco);margin-bottom:20px}
+.capa h1{font-family:var(--serif);font-weight:400;font-size:132px;line-height:.95;margin:0 0 22px;letter-spacing:-.01em}
+.capa h1 em{font-style:normal;color:var(--laser)}
+.capa .sub{font-size:30px;color:var(--folha-2);margin:0}
+.capa .meta{position:absolute;right:96px;bottom:108px;z-index:2;font-family:var(--mono);font-size:17px;line-height:1.7;color:var(--folha-2);text-align:right}
+
+/* --- roteiro --- */
+table.rot{border-collapse:collapse;width:100%;font-size:24px}
+.rot td{padding:13px 16px;border-bottom:1px solid rgba(143,179,212,.22);vertical-align:baseline}
+.rot td:first-child{font-family:var(--mono);font-size:18px;color:var(--traco);width:70px;letter-spacing:.08em}
+.rot td.t{font-family:var(--mono);font-size:19px;color:var(--folha-2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rot td.q{font-family:var(--mono);font-size:17px;color:var(--folha-2)}
+.rot tr.tot td{border-bottom:0;color:var(--folha);font-weight:700}
+/* tabela de casos (espelhos): primeira coluna tambem e texto */
+.rot.casos{font-size:22px}
+.rot.casos td{padding:12px 14px}
+.rot.casos td:first-child{width:auto;font-size:17px;white-space:nowrap}
+.rot.casos td:nth-child(2){white-space:nowrap}
+.rot.casos tr.cab-t td{font-family:var(--mono);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--traco)}
+
+/* --- questao: a folha da prova sobre a prancha --- */
+.qgrid{flex:1;min-height:0;margin-bottom:58px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px}
+.papel{
+  position:relative;min-width:0;min-height:0;background:#fbfcfd;
+  align-self:center;justify-self:start;max-width:100%;max-height:100%;
+  box-shadow:0 1px 0 rgba(0,0,0,.25), 0 18px 40px -18px rgba(0,0,0,.6);
+  padding:18px;display:flex;align-items:flex-start;justify-content:center;
+}
+.papel img{max-width:100%;max-height:690px;width:auto;height:auto;display:block}
+.papel.txt{
+  display:block;align-self:stretch;color:var(--tinta);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  font-size:27px;line-height:1.45;padding:36px 44px;overflow:hidden;
+}
+.papel.txt .qn{font-weight:700;font-size:25px;letter-spacing:.02em;border-bottom:3px double #999;padding-bottom:6px;margin-bottom:16px}
+.papel.txt p{margin:0 0 14px;text-align:justify;text-indent:1.6em}
+.papel.txt p.cit{font-size:17px;text-align:right;text-indent:0;color:#333}
+.papel.txt p.per{text-indent:0}
+.papel.txt ol{list-style:none;margin:6px 0 0;padding:0}
+.papel.txt li{margin:0 0 6px;padding-left:44px;position:relative}
+.papel.txt li::before{
+  content:attr(data-l);position:absolute;left:0;top:.18em;width:28px;height:28px;border-radius:50%;
+  background:#111;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.qleg{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* resolucao em passos (sequencia real: numeracao faz sentido) */
+.qgrid.resolve{grid-template-columns:minmax(0,1fr) 480px}
+.qgrid.resolve .qleg{gap:12px}
+ol.passos{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:10px;
+  border-top:1px solid rgba(143,179,212,.35);padding-top:12px}
+ol.passos li{counter-increment:p;position:relative;padding-left:40px;font-size:19px;line-height:1.38}
+ol.passos li::before{
+  content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;border:1.5px solid var(--laser);
+  color:var(--laser);font-family:var(--mono);font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+ol.passos .eq{display:block;font-family:var(--serif);font-size:22px;color:var(--folha);margin:4px 0 2px;white-space:nowrap}
+.vars .note{grid-column:1/-1;font-size:17px;line-height:1.35;color:var(--folha-2);margin-top:6px}
+.resp{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(143,179,212,.35);padding-top:16px}
+.carimbo{
+  align-self:flex-start;display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--laser);
+}
+.carimbo b{
+  font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;letter-spacing:0;color:var(--prussia);
+  background:var(--laser);width:64px;height:64px;display:flex;align-items:center;justify-content:center;
+}
+.resp p{margin:0;font-size:22px;line-height:1.42}
+.resp p.eq{font-family:var(--serif);font-size:27px;color:var(--folha)}
+
+/* questao muito larga: folha em largura total, legenda numa faixa embaixo */
+.qgrid.larga{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:22px}
+.qgrid.larga .papel{justify-self:center;align-self:start}
+.qgrid.larga .papel img{max-height:520px}
+.qgrid.larga .qleg{display:grid;grid-template-columns:1fr;align-content:start}
+.qgrid.larga .resp{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-content:start}
+.qgrid.larga .resp .carimbo{grid-row:1 / span 3}
+
+/* --- resumo final --- */
+.resumo{flex:1;min-height:0;margin-bottom:58px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}
+.resumo section h3{font-family:var(--mono);font-weight:500;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--traco);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(143,179,212,.35)}
+.resumo .f{font-family:var(--serif);font-size:30px;margin:0 0 4px}
+.resumo p{font-size:20px;line-height:1.4;margin:0 0 16px;color:var(--folha-2)}
+.resumo p b{color:var(--folha)}
+
+/* barra de progresso */
+#prog{position:absolute;left:0;bottom:0;height:3px;background:var(--laser);z-index:5;transition:width .3s}
+
+@media (prefers-reduced-motion: reduce){ #prog{transition:none} }
+
+/* --- impressao / PDF: todas as pranchas empilhadas --- */
+html.imprimir, html.imprimir body{overflow:visible;height:auto;background:var(--prussia)}
+html.imprimir #stage{position:relative;transform:none !important;height:auto;background:transparent}
+html.imprimir #stage::before{display:none}
+html.imprimir .slide{display:flex !important;position:relative;width:1600px;height:900px;background:var(--prussia);break-after:page;page-break-after:always}
+html.imprimir [data-step]{visibility:visible;opacity:1}
+html.imprimir #prog{display:none}
+@page{size:1600px 900px;margin:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============================================================
+     0 · ABERTURA
+     ============================================================ -->
+<section class="slide capa">
+  <figure class="fig" data-sim="capa"></figure>
+  <div class="txt">
+    <div class="kick">Física · aula 5</div>
+    <h1>Eletrostática e<br><em>eletrodinâmica</em></h1>
+    <p class="sub">carga, campo, corrente, circuitos e pilhas</p>
+  </div>
+  <div class="meta">cursinho solidário<br></div>
+</section>
+
+<section class="slide" data-steps="1">
+  <header class="cab"><span class="bloco">00 · abertura</span><h2>Por que o balão <em>gruda</em> na parede?</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="balao">
+      <div class="val"></div>
+      <div class="ctl">
+        <button data-b="neutro" class="sel">balão neutro</button>
+        <button data-b="carregado">esfregar no cabelo</button>
+      </div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Esfregue o balão no cabelo e encoste na parede: ele fica preso.</p>
+      <p class="sec">Só o balão foi esfregado. A parede continua <b>neutra</b>. Então por que ela atrai o balão?</p>
+      <div data-step="1" style="display:flex;flex-direction:column;gap:16px">
+        <p>O balão carregado <b>puxa</b> as cargas de sinal oposto de cada molécula da parede para perto dele. O lado oposto fica mais perto, então a atração ganha da repulsão.</p>
+        <p class="nota">O nome disso é <b>polarização</b>. Vamos voltar a ela no bloco 2.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">00 · roteiro</span><h2>O caminho de hoje</h2></header>
+  <div class="prancha larga">
+    <div>
+      <table class="rot">
+        <tr><td>00</td><td>Abertura: o balão</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>01</td><td>Carga e eletrização</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>02</td><td>Força elétrica e polarização</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>03</td><td>Campo, blindagem e gaiola de Faraday</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>04</td><td>Corrente, tensão e resistência</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>05</td><td>Associação de resistores e interruptores</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>06</td><td>Fontes: pilhas e geradores</td><td class="q"></td><td class="t"></td></tr>
+        <tr><td>07</td><td>Fechando</td><td class="q"></td><td class="t"></td></tr>
+      </table>
+    </div>
+    <aside class="leg">
+      <p class="ideia">Um fio só: <em>quem se mexe é o elétron</em>.</p>
+      <p>Eletrizar é passar elétrons de um corpo para outro. Corrente é elétron andando no fio. Pilha é o que empurra esses elétrons.</p>
+      <p class="nota">No ENEM dos últimos anos, quase todo ano cai circuito; eletrostática aparece menos, e quase sempre como conceito. As questões vêm logo depois do conteúdo que cobram.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     1 · CARGA E ELETRIZACAO
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">01 · carga</span><h2>Tudo é feito de cargas: só o <em>elétron</em> se move</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="atomo">
+      <div class="val"></div>
+      <div class="ctl"><button data-n="0" class="sel">neutro</button><button data-n="2">perdeu 2 elétrons</button><button data-n="-2">ganhou 2 elétrons</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Prótons ficam <em>presos</em> no núcleo. Elétrons podem sair ou entrar.</p>
+      <ul>
+        <li><b>Neutro</b>: prótons = elétrons.</li>
+        <li><b>Positivo</b>: <b>perdeu</b> elétrons (não ganhou prótons!).</li>
+        <li><b>Negativo</b>: <b>ganhou</b> elétrons.</li>
+      </ul>
+      <div class="formula m">Q = n · e</div>
+      <div class="vars">
+        <span class="s">Q</span><span>carga do corpo</span><span class="u">C (coulomb)</span>
+        <span class="s">n</span><span>elétrons a mais ou a menos</span><span class="u">—</span>
+        <span class="s">e</span><span>carga elementar</span><span class="u">1,6 × 10⁻¹⁹ C</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">01 · eletrização</span><h2>Atrito: esfregar <em>transfere</em> elétrons</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="atrito">
+      <div class="val"></div>
+      <div class="ctl"><button data-acao="esfregar">esfregar</button><button data-acao="zerar">recomeçar</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Um material "segura" os elétrons com mais força e <em>arranca</em> alguns do outro.</p>
+      <p>O cabelo perde elétrons e fica <b>+</b>. A borracha do balão ganha e fica <b>−</b>. Os dois terminam com cargas <b>iguais e opostas</b>.</p>
+      <p>Quem perde e quem ganha depende do par de materiais: é a <b>série triboelétrica</b>, embaixo da figura.</p>
+      <p class="cuidado">Carga não é criada nem destruída: é <b>transferida</b>. E quem passa é sempre o <b>elétron</b>, nunca o próton.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">01 · eletrização</span><h2>Contato e indução</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="contato">
+      <div class="val"></div>
+      <div class="ctl"><button data-modo="contato" class="sel">contato</button><button data-modo="inducao">indução</button><span class="sp"></span><button data-acao="passo">próximo passo ▸</button></div>
+    </figure>
+    <aside class="leg">
+      <ul>
+        <li><b>Atrito</b>: ficam com sinais <b>opostos</b>.</li>
+        <li><b>Contato</b>: os elétrons se redistribuem e os dois ficam com o <b>mesmo sinal</b>. Esferas iguais dividem a carga ao meio.</li>
+        <li><b>Indução</b>: um corpo carregado chega <b>perto, sem tocar</b>, e empurra os elétrons livres. Ligando à <b>terra</b>, o corpo fica com sinal <b>oposto</b> ao do indutor.</li>
+      </ul>
+      <p class="nota">Isso só funciona assim em <b>condutor</b> (metal), onde há elétrons livres para andar. No isolante, a carga fica onde foi colocada.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="1">
+  <header class="cab"><span class="bloco">01 · questão</span><h2>ENEM 2020 · Questão 125</h2></header>
+  <div class="qgrid">
+    <div class="papel"><img data-img="q2020_125" alt="ENEM 2020, questão 125: tirinha do Garfield se esfregando na calça"></div>
+    <aside class="qleg">
+      <div class="resp" data-step="1">
+        <div class="carimbo">resposta <b>D</b></div>
+        <p>O gato se esfrega na calça: é eletrização por <b>atrito</b>, e o que passa de um para o outro são <b>elétrons</b>.</p>
+        <p class="nota">Elimine A, B e C: átomo não troca de lugar, próton não sai do núcleo e nenhuma carga é criada. E (repulsão) é consequência, não causa.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     2 · FORCA E POLARIZACAO
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">02 · força elétrica</span><h2>Opostos se <em>atraem</em>, iguais se repelem</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="coulomb">
+      <div class="val"></div>
+      <div class="ctl">
+        <button data-par="+-" class="sel">+ e −</button><button data-par="++">+ e +</button><button data-par="--">− e −</button>
+        <span class="sp"></span>
+        <label for="cou-d">distância <input id="cou-d" type="range" min="1" max="4" step="0.1" value="2"></label>
+      </div>
+    </figure>
+    <aside class="leg">
+      <div class="formula m">F = k · <span class="frac"><span>|Q<sub>1</sub>| · |Q<sub>2</sub>|</span><span>d²</span></span></div>
+      <div class="vars">
+        <span class="s">F</span><span>força elétrica</span><span class="u">N</span>
+        <span class="s">Q</span><span>cargas</span><span class="u">C</span>
+        <span class="s">d</span><span>distância entre elas</span><span class="u">m</span>
+        <span class="s">k</span><span>constante, no vácuo</span><span class="u">9 × 10⁹ N·m²/C²</span>
+      </div>
+      <p>Distância <b>dobra</b>, força cai para <b>¼</b>. Distância triplica, cai para 1/9.</p>
+      <p class="nota">As duas forças têm o mesmo tamanho e sentidos opostos (ação e reação), mesmo que uma carga seja bem maior.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">02 · polarização</span><h2>Por que o <em>neutro</em> é atraído</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="polariza">
+      <div class="val"></div>
+      <div class="ctl">
+        <button data-sinal="1" class="sel">bastão +</button><button data-sinal="-1">bastão −</button>
+        <button data-obj="isolante" class="sel">papel</button><button data-obj="condutor">lata</button>
+        <span class="sp"></span>
+        <label for="pol-d">distância <input id="pol-d" type="range" min="0.6" max="2.6" step="0.05" value="1.4"></label>
+      </div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">O corpo carregado <em>separa</em> as cargas do neutro: o sinal oposto fica mais perto.</p>
+      <ul>
+        <li><b>Isolante</b> (papel, parede): cada molécula vira um pequeno dipolo, sem carga sair do lugar.</li>
+        <li><b>Condutor</b> (lata, papel-alumínio): os elétrons livres andam até a face de perto ou de longe.</li>
+      </ul>
+      <p>Como a força cai com a distância, a <b>atração</b> do lado de perto ganha da <b>repulsão</b> do lado de longe.</p>
+      <p class="cuidado">Troque o sinal do bastão: <b>continua atraindo</b>. Atração não prova que o outro corpo está carregado; só a <b>repulsão</b> prova.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · CAMPO E BLINDAGEM
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">03 · campo elétrico</span><h2>Campo elétrico e <em>linhas de campo</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="campo">
+      <div class="val"></div>
+      <div class="ctl"><button data-cfg="pos" class="sel">carga +</button><button data-cfg="neg">carga −</button><button data-cfg="dipolo">+ e −</button><button data-cfg="iguais">+ e +</button><button data-cfg="placas">placas</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">A carga muda o espaço em volta dela: o <em>campo</em>. Outra carga ali sente força.</p>
+      <ul>
+        <li>As linhas <b>saem</b> do + e <b>chegam</b> no −.</li>
+        <li>Linhas <b>juntas</b>: campo forte. Espalhadas: fraco.</li>
+        <li>Duas linhas <b>nunca se cruzam</b>.</li>
+      </ul>
+      <div class="formula m">F = q · E</div>
+      <p class="nota">Carga + é empurrada a favor da linha; carga − (elétron), contra. Entre <b>placas</b> paralelas o campo é <b>uniforme</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="1">
+  <header class="cab"><span class="bloco">03 · questão</span><h2>ENEM 2025 · Questão 104</h2></header>
+  <div class="qgrid">
+    <div class="papel"><img data-img="q2025_104" alt="ENEM 2025, questão 104: feixe de elétrons num tubo de imagem atravessando um campo elétrico"></div>
+    <aside class="qleg">
+      <div class="resp" data-step="1">
+        <div class="carimbo">resposta <b>B</b></div>
+        <p class="eq">F = q · E, com q negativo</p>
+        <p>O campo aponta para <b>cima</b>. No elétron a força é <b>contrária</b> ao campo: para <b>baixo</b>. O feixe entra na horizontal, entorta para baixo e bate no ponto <b>2</b>.</p>
+        <p class="nota">Um próton iria para o 1. Os pontos 3 e 4 pediriam campo na horizontal, e o 5 é o feixe sem desvio.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">03 · blindagem</span><h2>Dentro do metal, o campo é <em>zero</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="gaiola">
+      <div class="val"></div>
+      <div class="ctl"><button data-cil="com" class="sel">com cilindro metálico</button><button data-cil="sem">sem cilindro</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Os elétrons livres do metal se <em>reorganizam</em> até cancelar o campo dentro dele.</p>
+      <ul>
+        <li>A carga fica na <b>superfície externa</b>.</li>
+        <li>Dentro (maciço ou oco): <b>campo nulo</b>.</li>
+        <li>Fora, as linhas chegam <b>perpendiculares</b> à superfície.</li>
+      </ul>
+      <p>Isso é a <b>blindagem eletrostática</b>, e uma caixa de metal que protege o que está dentro é a <b>gaiola de Faraday</b>.</p>
+      <p class="nota">Nas pontas a carga se concentra e o campo fica muito forte: é o <b>poder das pontas</b>, princípio do para-raios.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">03 · gaiola de Faraday</span><h2>A gaiola de Faraday no dia a dia</h2></header>
+  <div class="prancha larga">
+    <div>
+      <table class="rot casos">
+        <tr class="cab-t"><td>onde</td><td>o que acontece</td><td>por quê</td></tr>
+        <tr><td>carro e avião</td><td>raio cai e quem está dentro não leva choque</td><td class="q">a lataria é a gaiola</td></tr>
+        <tr><td>elevador</td><td>o celular perde o sinal</td><td class="q">a onda de rádio não entra</td></tr>
+        <tr><td>micro-ondas</td><td>a grade da porta segura as ondas</td><td class="q">furos menores que λ</td></tr>
+        <tr><td>cabo coaxial</td><td>a malha protege o sinal da TV</td><td class="q">blindagem contra ruído</td></tr>
+        <tr><td>para-raios</td><td>o raio cai na ponta e desce pelo cabo</td><td class="q">poder das pontas + terra</td></tr>
+      </table>
+    </div>
+    <aside class="leg">
+      <p class="ideia">O metal precisa <em>envolver</em> quem está dentro. Não importa se é oco.</p>
+      <p>Conversível não protege: falta o teto de metal.</p>
+      <p class="cuidado">Não é o <b>pneu</b> que protege. O raio acabou de atravessar quilômetros de ar; alguns centímetros de borracha não seguram nada.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="1">
+  <header class="cab"><span class="bloco">03 · questão</span><h2>ENEM 2020 · Questão 112</h2></header>
+  <div class="qgrid">
+    <div class="papel"><img data-img="q2020_112" alt="ENEM 2020, questão 112: o carro como abrigo durante tempestade com raios"></div>
+    <aside class="qleg">
+      <div class="resp" data-step="1">
+        <div class="carimbo">resposta <b>C</b></div>
+        <p>A carcaça de metal é uma <b>gaiola de Faraday</b>: a carga do raio corre pela superfície externa e o campo dentro do carro fica nulo.</p>
+        <p class="nota">O próprio texto dá a pista: "desde que não seja conversível". Se fosse o pneu, conversível também protegeria.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="1">
+  <header class="cab"><span class="bloco">03 · questão</span><h2>ENEM 2024 · Questão 104</h2></header>
+  <div class="qgrid">
+    <div class="papel"><img data-img="q2024_104" alt="ENEM 2024, questão 104: linhas de campo entre barras com um cilindro metálico oco"></div>
+    <aside class="qleg">
+      <div class="resp" data-step="1">
+        <div class="carimbo">resposta <b>E</b></div>
+        <p>Dentro do condutor o campo é <b>nulo</b>: nenhuma linha entra no cilindro. Isso elimina A, B, C e D.</p>
+        <p>Fora, as linhas se curvam e chegam <b>perpendiculares</b> à superfície, saindo de A (+) para B (−).</p>
+        <p class="nota">B e C ainda erram o sentido: a seta tem de ir do + para o −.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · CORRENTE, TENSAO E RESISTENCIA
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">04 · circuito</span><h2>O que é um <em>circuito</em> elétrico</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="circuito">
+      <div class="val"></div>
+      <div class="ctl"><button data-acao="chave">fechar o interruptor</button><span class="sp"></span><button data-acao="curto">ligar um fio direto</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Circuito é um <em>caminho fechado</em>: a corrente sai da fonte, passa pelos aparelhos e volta para ela.</p>
+      <ul>
+        <li><b>Fonte</b> (pilha, bateria, tomada): empurra as cargas e fornece a energia.</li>
+        <li><b>Fios</b>: o caminho.</li>
+        <li><b>Receptor</b> (lâmpada, chuveiro, motor): usa a energia.</li>
+        <li><b>Interruptor</b>: abre ou fecha o caminho.</li>
+      </ul>
+      <p><b>Aberto</b>: falta um pedaço do caminho, não há corrente. <b>Fechado</b>: a corrente circula.</p>
+      <p class="cuidado"><b>Curto-circuito</b>: um fio liga os dois lados da fonte sem passar por nenhum aparelho. A resistência cai quase a zero, a corrente dispara e o fio esquenta. Para isso existem o fusível e o disjuntor.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">04 · circuito</span><h2>Os elementos e seus <em>símbolos</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="elementos"></figure>
+    <aside class="leg">
+      <p class="ideia">No ENEM o circuito quase sempre vem <em>desenhado em símbolos</em>. Ler o desenho é metade da questão.</p>
+      <ul>
+        <li>Na pilha, o traço <b>longo</b> é o polo <b>+</b> e o curto é o <b>−</b>.</li>
+        <li>Pontos ligados só por fio estão na <b>mesma tensão</b>: dá para "esticar" ou "encolher" o fio sem mudar nada.</li>
+        <li>Medidores ideais não atrapalham: <b>amperímetro</b> com R = 0, <b>voltímetro</b> com R infinita.</li>
+      </ul>
+      <p class="nota">Resistor, lâmpada, chuveiro e ferro de passar entram no circuito do mesmo jeito: como uma <b>resistência</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">04 · corrente</span><h2>Corrente: carga <em>passando</em> por segundo</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="corrente">
+      <div class="val"></div>
+      <div class="ctl"><span class="sp"></span><label for="cor-u">tensão da fonte <input id="cor-u" type="range" min="0" max="12" step="0.5" value="6"></label></div>
+    </figure>
+    <aside class="leg">
+      <div class="formula m">i = <span class="frac"><span>Q</span><span>Δt</span></span></div>
+      <div class="vars">
+        <span class="s">i</span><span>corrente</span><span class="u">A (ampère)</span>
+        <span class="s">Q</span><span>carga que passou</span><span class="u">C</span>
+        <span class="s">Δt</span><span>intervalo de tempo</span><span class="u">s</span>
+        <span class="s">U</span><span>tensão (ddp): o "empurrão"</span><span class="u">V (volt)</span>
+      </div>
+      <p>A <b>tensão</b> é quem empurra; a <b>corrente</b> é o que anda. Mais tensão, os elétrons andam mais depressa.</p>
+      <p class="nota"><b>Amperímetro</b> entra em <b>série</b> (a corrente passa por ele). <b>Voltímetro</b> entra em <b>paralelo</b> (mede a diferença entre dois pontos).</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">04 · resistência</span><h2>Lei de Ohm: <em>U = R · i</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="ohm">
+      <div class="val"></div>
+      <div class="ctl"><span class="sp"></span><label for="ohm-r">resistência <input id="ohm-r" type="range" min="4" max="24" step="1" value="12"></label></div>
+    </figure>
+    <aside class="leg">
+      <div class="formula">U = R · i</div>
+      <div class="vars">
+        <span class="s">U</span><span>tensão</span><span class="u">V</span>
+        <span class="s">R</span><span>resistência</span><span class="u">Ω (ohm)</span>
+        <span class="s">i</span><span>corrente</span><span class="u">A</span>
+      </div>
+      <p>Resistência é a <b>dificuldade</b> que o material oferece. Mesma tensão, resistência maior: <b>menos</b> corrente.</p>
+      <div class="formula m">R = ρ · <span class="frac"><span>L</span><span>A</span></span></div>
+      <p class="nota">2ª lei de Ohm: fio mais <b>longo</b> resiste mais; fio mais <b>grosso</b> (área A maior), menos. ρ é do material: cobre é baixo.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="4">
+  <header class="cab"><span class="bloco">04 · questão</span><h2>ENEM 2022 · Questão 99</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2022_099" alt="ENEM 2022, questão 99: aplicativo de trânsito que usa a lei de Ohm"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>Traduza a analogia.</b> Carro faz o papel do elétron. <b>Corrente</b> = carros que passam por segundo (no fio: carga por segundo). <b>d.d.p.</b> = energia gasta por carro (no fio: energia por carga, o volt); a questão ainda divide por metro, para comparar ruas de tamanhos diferentes. <b>Resistência</b> = o quanto a rua trava.</li>
+        <li data-step="2"><b>Use a lei de Ohm.</b> De U = R · i:
+          <span class="eq">R = U / i</span>
+          Muita energia por carro e poucos carros passando = rua congestionada, R grande.</li>
+        <li data-step="3"><b>Calcule cada rota.</b>
+          <span class="eq">Rota 1: 510 / 4 = 127,5</span>
+          <span class="eq">Rota 2: 608 / 4 = 152</span>
+          <span class="eq">Rota 3: 575 / 3 ≈ 191,7</span></li>
+      </ol>
+      <div class="resp" data-step="4">
+        <div class="carimbo">resposta <b>A</b></div>
+        <p>Da menor para a maior resistência: <b>1, 2, 3</b>.</p>
+        <p class="nota">Pegadinha: ordenar só pela d.d.p. dá 1, 3, 2 (alternativa B). A rota 3 gasta menos energia que a 2, mas passam só 3 carros por segundo: é a mais travada.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="3">
+  <header class="cab"><span class="bloco">04 · questão</span><h2>ENEM 2020 · Questão 106</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2020_106" alt="ENEM 2020, questão 106: bateria de carro descarregada e amperímetro"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>Ligação.</b> Para medir a corrente que <b>sai</b> da bateria, o amperímetro tem de estar no caminho dela: em <b>série</b>, entre a bateria e o circuito. Isso deixa B e D.</li>
+        <li data-step="2"><b>Leitura.</b> 60 A·h é a carga. Ela acabou em 5 dias = 120 h:
+          <span class="eq">i = Q/Δt = 60 A·h / 120 h = 0,5 A</span></li>
+      </ol>
+      <div class="resp" data-step="3">
+        <div class="carimbo">resposta <b>B</b></div>
+        <p class="nota">A mostra 0,5 A mas está ligado nos dois polos, em paralelo: seria um <b>curto-circuito</b> através do amperímetro.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     5 · ASSOCIACAO DE RESISTORES
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">05 · associação</span><h2>Em série: um caminho só</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="serie">
+      <div class="val"></div>
+      <div class="ctl"><button data-n="2">2 lâmpadas</button><button data-n="3" class="sel">3</button><button data-n="4">4</button><span class="sp"></span><button data-acao="queima">queimar L2</button></div>
+    </figure>
+    <aside class="leg">
+      <div class="formula m">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + …</div>
+      <ul>
+        <li>A <b>corrente é a mesma</b> em todos.</li>
+        <li>A <b>tensão se divide</b>: U = U<sub>1</sub> + U<sub>2</sub> + …</li>
+        <li>Mais lâmpadas: R<sub>eq</sub> maior, corrente menor, <b>todas brilham menos</b>.</li>
+      </ul>
+      <p class="cuidado">Queimou uma, o caminho abriu: <b>apagam todas</b>. É o pisca-pisca antigo de Natal.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">05 · associação</span><h2>Em paralelo: cada um com seu <em>caminho</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="paralelo">
+      <div class="val"></div>
+      <div class="ctl"><button data-n="2">2 lâmpadas</button><button data-n="3" class="sel">3</button><button data-n="4">4</button><span class="sp"></span><button data-acao="queima">queimar L2</button></div>
+    </figure>
+    <aside class="leg">
+      <div class="formula m"><span class="frac"><span>1</span><span>R<sub>eq</sub></span></span> = <span class="frac"><span>1</span><span>R<sub>1</sub></span></span> + <span class="frac"><span>1</span><span>R<sub>2</sub></span></span> + …</div>
+      <ul>
+        <li>A <b>tensão é a mesma</b> em todos.</li>
+        <li>A <b>corrente se divide</b>: i = i<sub>1</sub> + i<sub>2</sub> + …</li>
+        <li>R<sub>eq</sub> é <b>menor que o menor</b> resistor. Dois iguais: R/2.</li>
+      </ul>
+      <p>Queimou uma, as outras <b>continuam iguais</b>. Por isso a casa é ligada em paralelo.</p>
+      <p class="nota">Cada aparelho ligado puxa mais corrente do fio principal. É isso que desarma o <b>disjuntor</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">05 · associação</span><h2>Misto: o brilho depende da <em>potência</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="misto">
+      <div class="val"></div>
+      <div class="ctl"><span class="sp"></span><button data-acao="queima">queimar L3</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">Lâmpada mais <em>brilhante</em> = a que dissipa mais <em>potência</em>.</p>
+      <div class="formula m">P = i·U = <span class="frac"><span>U²</span><span>R</span></span> = R·i²</div>
+      <p>Resolva por partes: troque o paralelo pelo equivalente, ache a corrente total, depois volte.</p>
+      <p>Queime L3: o paralelo vira só L2, a resistência total <b>sobe</b>, a corrente total <b>cai</b>. L1 apaga um pouco, e L2, que agora recebe mais tensão, <b>acende mais</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="3">
+  <header class="cab"><span class="bloco">05 · questão</span><h2>ENEM 2023 · Questão 98</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2023_098" alt="ENEM 2023, questão 98: três conjuntos de lâmpada e resistor em série"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>Antes.</b> Cada conjunto é lâmpada // R. Com lâmpada = R, cada um vale <b>R/2</b>.</li>
+        <li data-step="2"><b>L<sub>2</sub> queima.</b> O conjunto do meio vira só <b>R</b> (maior que R/2). A resistência total sobe e a <b>corrente total cai</b>.</li>
+        <li data-step="3"><b>L<sub>1</sub> e L<sub>3</sub>.</b> Os conjuntos delas não mudaram, mas a corrente que passa é menor: tensão menor, <b>brilho menor</b>.</li>
+      </ol>
+      <div class="resp" data-step="3">
+        <div class="carimbo">resposta <b>C</b></div>
+        <p class="nota">É o mesmo que você viu no simulador: num trecho em série, se a resistência de um pedaço sobe, os outros pedaços recebem menos.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="3">
+  <header class="cab"><span class="bloco">05 · questão</span><h2>ENEM 2025 · Questão 113</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2025_113" alt="ENEM 2025, questão 113: resistor de proteção para uma fonte 20% acima da tensão do aparelho"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>O problema.</b> A fonte dá <b>1,2 U</b>; o aparelho só aguenta <b>U</b>. Sobram <b>0,2 U</b>, que precisam ficar em outro resistor.</li>
+        <li data-step="2"><b>Série ou paralelo?</b> Em paralelo, o aparelho continua com a tensão toda da fonte (A e B não resolvem). Quem <b>divide a tensão</b> é a <b>série</b>.</li>
+        <li data-step="3"><b>Quanto?</b> Em série a corrente é a mesma, i = U/R<sub>C</sub>:
+          <span class="eq">R<sub>P</sub> = 0,2 U / i = 0,2 R<sub>C</sub></span></li>
+      </ol>
+      <div class="resp" data-step="3">
+        <div class="carimbo">resposta <b>E</b></div>
+        <p class="nota">Tensão se divide na proporção das resistências: R<sub>P</sub> é 0,2 do R<sub>C</sub>, e a tensão nele também. C (1,2 R<sub>C</sub>) confunde a tensão da fonte com a que sobra.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">05 · interruptores</span><h2>Interruptor: abrir e fechar o <em>caminho</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="interruptor">
+      <div class="val"></div>
+      <div class="ctl"><button data-acao="s1">virar o interruptor 1</button><button data-acao="s2">virar o interruptor 2</button></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">A lâmpada só acende se houver um caminho <em>fechado</em> da bateria até ela e de volta.</p>
+      <ul>
+        <li><b>Interruptor simples</b>: fica em <b>série</b> com o que ele comanda.</li>
+        <li><b>Interruptor de três pontos</b>: o comum <b>B</b> liga em <b>A</b> ou em <b>C</b>, nunca nos dois. Fecha AB, abre BC, e vice-versa.</li>
+        <li>Dois deles, ligados pelos fios A–A e C–C, comandam a <b>mesma lâmpada de dois lugares</b>: o da escada. Virar qualquer um muda o estado da lâmpada.</li>
+      </ul>
+      <p class="nota">Na prova: teste <b>as quatro</b> combinações (AB/AB, AB/BC, BC/AB, BC/BC) e, em cada uma, siga o fio da bateria até cada lâmpada.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="3">
+  <header class="cab"><span class="bloco">05 · questão</span><h2>ENEM 2021 · Questão 105</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2021_105" alt="ENEM 2021, questão 105: três lâmpadas e dois interruptores de três pontos"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>O que se pede.</b> Cada lâmpada tem de poder acender <b>sozinha</b>, e nunca duas juntas.</li>
+        <li data-step="2"><b>Em D</b>, o B do 1º vai à bateria. Em <b>AB</b>, acende a <b>verde</b>. Em <b>BC</b>, a corrente vai para o B do 2º, que escolhe: AB, <b>vermelha</b>; BC, <b>azul</b>.</li>
+        <li data-step="3"><b>As outras falham.</b> A: a azul só acende junto com a vermelha. B: a vermelha nunca acende. C: a azul fica sempre acesa. E: verde e vermelha acendem juntas.</li>
+      </ol>
+      <div class="resp" data-step="3">
+        <div class="carimbo">resposta <b>D</b></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 · FONTES
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">06 · fontes</span><h2>A pilha real: <em>fem</em> e resistência interna</h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="gerador">
+      <div class="val"></div>
+      <div class="ctl"><span class="sp"></span><label for="ger-r">resistência externa R <input id="ger-r" type="range" min="0.5" max="20" step="0.5" value="6"></label></div>
+    </figure>
+    <aside class="leg">
+      <p class="ideia">A pilha empurra com a <em>fem</em> (ε), mas perde um pouco dentro dela mesma.</p>
+      <div class="formula m">U = ε − r · i</div>
+      <div class="vars">
+        <span class="s">ε</span><span>força eletromotriz (fem)</span><span class="u">V</span>
+        <span class="s">r</span><span>resistência interna</span><span class="u">Ω</span>
+        <span class="s">U</span><span>tensão entre os terminais</span><span class="u">V</span>
+      </div>
+      <div class="formula m">i = <span class="frac"><span>ε</span><span>R + r</span></span></div>
+      <p class="nota">Puxou mais corrente, a tensão nos terminais cai. Em curto (R ≈ 0), a corrente é a máxima: <b>i<sub>cc</sub> = ε/r</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">06 · fontes</span><h2>Associação de <em>pilhas</em></h2></header>
+  <div class="prancha">
+    <figure class="fig" data-sim="pilhas">
+      <div class="val"></div>
+      <div class="ctl"><button data-assoc="serie" class="sel">em série</button><button data-assoc="invertida">série, uma invertida</button><button data-assoc="paralelo">em paralelo</button></div>
+    </figure>
+    <aside class="leg">
+      <ul>
+        <li><b>Série</b>: as fem <b>somam</b> (3 × 1,5 = 4,5 V). As resistências internas também.</li>
+        <li><b>Uma invertida</b>: a fem dela <b>subtrai</b> (1,5 + 1,5 − 1,5), mas a resistência dela continua somando.</li>
+        <li><b>Paralelo</b> (pilhas iguais): a fem é a de <b>uma</b> só, e r cai para r/n. A pilha não fica mais forte; <b>dura mais</b>.</li>
+      </ul>
+      <p class="cuidado">Ligar baterias em série dobra a tensão, e a corrente no corpo dobra junto: i = U/R<sub>corpo</sub>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide">
+  <header class="cab"><span class="bloco">06 · energia</span><h2>Potência e a <em>conta de luz</em></h2></header>
+  <div class="prancha larga">
+    <div>
+      <table class="rot casos">
+        <tr class="cab-t"><td>aparelho</td><td>potência</td><td>uso no mês</td><td>energia</td></tr>
+        <tr><td>chuveiro</td><td>5 500 W</td><td>30 min/dia</td><td><b>82,5 kWh</b></td></tr>
+        <tr><td>ferro de passar</td><td>1 000 W</td><td>4 h no mês</td><td><b>4 kWh</b></td></tr>
+        <tr><td>TV</td><td>100 W</td><td>5 h/dia</td><td><b>15 kWh</b></td></tr>
+        <tr><td>lâmpada LED</td><td>9 W</td><td>5 h/dia</td><td><b>1,35 kWh</b></td></tr>
+      </table>
+      <p style="font-size:22px;line-height:1.45;margin:28px 0 0;color:var(--folha-2)">Chuveiro: 5,5 kW × 0,5 h × 30 dias = 82,5 kWh. É o mesmo que <b style="color:var(--folha)">61 lâmpadas</b> LED acesas 5 horas por dia. Quem esquenta água ou ar (chuveiro, ferro, aquecedor) é quem pesa na conta.</p>
+    </div>
+    <aside class="leg">
+      <div class="formula m">P = U · i</div>
+      <div class="formula m">E = P · Δt</div>
+      <div class="vars">
+        <span class="s">P</span><span>potência</span><span class="u">W</span>
+        <span class="s">E</span><span>energia</span><span class="u">kWh (conta de luz)</span>
+      </div>
+      <p class="cuidado">Chuveiro no <b>inverno</b> tem resistência <b>menor</b>: com U fixa, P = U²/R aumenta.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="4">
+  <header class="cab"><span class="bloco">06 · questão</span><h2>ENEM 2022 · Questão 133</h2></header>
+  <div class="qgrid larga">
+    <div class="papel"><img data-img="q2022_133" alt="ENEM 2022, questão 133: lanterna com uma pilha invertida"></div>
+    <aside class="qleg">
+      <ol class="passos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <li data-step="1"><b>Lâmpada.</b> <span class="eq">R = U²/P = 4,5²/4,5 = 4,5 Ω</span></li>
+        <li data-step="2"><b>Pilhas.</b> <span class="eq">ε = 1,5 + 1,5 − 1,5 = 1,5 V</span> <span class="eq">r = 3 × 0,5 = 1,5 Ω</span></li>
+        <li data-step="3"><b>Corrente.</b> <span class="eq">i = 1,5 / (4,5 + 1,5) = 0,25 A</span></li>
+      </ol>
+      <div class="resp" data-step="4">
+        <div class="carimbo">resposta <b>A</b></div>
+        <p class="nota">0,75 A é de quem esqueceu de subtrair a pilha invertida; 0,33 A, de quem esqueceu a resistência interna.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="4">
+  <header class="cab"><span class="bloco">06 · questão</span><h2>ENEM 2025 · Questão 125</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2025_125" alt="ENEM 2025, questão 125: placas fotovoltaicas em série alimentando uma bomba-d'água"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>Uma placa.</b> Em aberto, ε = 40 V; funcionando, U = 34 V com 7,5 A. Perde 6 V dentro dela:
+          <span class="eq">r = 6 / 7,5 = 0,8 Ω</span></li>
+        <li data-step="2"><b>Quantas?</b> A bomba aceita de 95 a 105 V. Em série as tensões somam: 2 placas dão 68 V (pouco); <b>3 dão 102 V</b>.</li>
+        <li data-step="3"><b>O gerador equivalente.</b> Em série, fem e resistência interna somam:
+          <span class="eq">ε = 3 × 40 = 120 V · r = 3 × 0,8 = 2,4 Ω</span></li>
+      </ol>
+      <div class="resp" data-step="4">
+        <div class="carimbo">resposta <b>B</b></div>
+        <p class="nota">D (102 V) troca a fem pela tensão de funcionamento. O símbolo do gerador leva a fem, que é a de circuito aberto; os 102 V aparecem na bomba porque 18 V ficam dentro das placas.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="slide q" data-steps="3">
+  <header class="cab"><span class="bloco">06 · questão</span><h2>ENEM 2022 · Questão 119</h2></header>
+  <div class="qgrid resolve">
+    <div class="papel"><img data-img="q2022_119" alt="ENEM 2022, questão 119: corrente no corpo humano e associação de baterias de 12 V"></div>
+    <aside class="qleg">
+      <ol class="passos">
+        <li data-step="1"><b>Uma bateria.</b> Pele molhada, 1 kΩ: <span class="eq">i = 12/1 000 = 12 mA</span> Só aumenta as contrações.</li>
+        <li data-step="2"><b>Parada respiratória</b> pede de 20 a 100 mA: precisa de <b>24 V</b>, as duas em <b>série</b>, com o − de uma no + da outra. <span class="eq">i = 24/1 000 = 24 mA</span></li>
+        <li data-step="3">Em A, de A para B: + − + −. As fem somam.</li>
+      </ol>
+      <div class="resp" data-step="3">
+        <div class="carimbo">resposta <b>A</b></div>
+        <p class="nota">B e D ligam − com − (ou + com +): uma anula a outra, 0 V. C é paralelo: 12 V. E liga uma bateria contra a outra, em curto.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     7 · FECHANDO
+     ============================================================ -->
+<section class="slide">
+  <header class="cab"><span class="bloco">07 · fechando</span><h2>O que levar para a prova</h2></header>
+  <div class="resumo">
+    <section>
+      <h3>fórmulas</h3>
+      <p class="f">Q = n · e</p><p>carga vem em pacotes de 1,6 × 10⁻¹⁹ C</p>
+      <p class="f">F = k|Q₁Q₂|/d²</p><p>dobra a distância, força cai a ¼</p>
+      <p class="f">U = R · i</p><p>e i = Q/Δt</p>
+      <p class="f">P = U·i = U²/R</p><p>brilho é potência; E = P·Δt</p>
+      <p class="f">U = ε − r·i</p><p>pilha real; i = ε/(R + r)</p>
+    </section>
+    <section>
+      <h3>série × paralelo</h3>
+      <p><b>Série</b>: mesma corrente, tensão se divide, R<sub>eq</sub> soma. Queima uma, apagam todas.</p>
+      <p><b>Paralelo</b>: mesma tensão, corrente se divide, R<sub>eq</sub> menor que o menor. Queima uma, as outras nem percebem.</p>
+      <p><b>Amperímetro</b> em série; <b>voltímetro</b> em paralelo. <b>Interruptor</b> em série com o que comanda.</p>
+      <p><b>Pilhas em série</b> somam fem; invertida subtrai. Em paralelo duram mais.</p>
+    </section>
+    <section>
+      <h3>pegadinhas que voltam</h3>
+      <p>Quem se move é o <b>elétron</b>. Positivo = perdeu elétrons.</p>
+      <p>Atrito: sinais <b>opostos</b>. Contato: <b>mesmo</b> sinal. Indução: sinal <b>oposto</b> ao indutor.</p>
+      <p>Neutro é atraído por + <b>e</b> por −. Só repulsão prova carga.</p>
+      <p>Dentro do metal o campo é <b>zero</b>. O carro protege pela <b>lataria</b>, não pelo pneu.</p>
+      <p>Chuveiro no inverno: <b>menos</b> resistência, mais potência.</p>
+    </section>
+  </div>
+</section>
+
+<div id="prog"></div>
+</div>
+
+<!-- biblioteca: versao pinada na CDN, com copia local de reserva
+     (vendor/) para a sala sem internet -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>window.gsap || document.write('<script src="vendor/gsap.min.js"><\/script>')</script>
+
+<script id="fisica">
+/*@FISICA@*/
+</script>
+<script>
+/*@QIMG@*/
+</script>
+<script>
+/*@MOTOR@*/
+</script>
+<script>
+/*@SIMS2D@*/
+</script>
+<script>
+/*@INICIO@*/
+</script>
+</body>
+</html>

@@ -613,7 +613,8 @@ SIM.som = function(fig){
       g.strokeStyle = rgba(COR.traco, .25); g.lineWidth = 1;
       for (var gx = x0; gx <= x1; gx += 50){ g.beginPath(); g.moveTo(gx, y0 - a); g.lineTo(gx, y0 + a); g.stroke(); }
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.stroke();
-      texto(g, c.r.toUpperCase(), x0, y0 - a - 16, i ? COR.laser : COR.folha, 18);
+      /* rotulo no canto direito: a etiqueta .val ocupa o esquerdo */
+      texto(g, c.r.toUpperCase(), x1, y0 - a - 16, i ? COR.laser : COR.folha, 18, 'right');
       g.strokeStyle = i ? COR.laser : COR.folha; g.lineWidth = 3; g.beginPath();
       for (var x = x0; x <= x1; x += 2){
         var ph = Fisica.TAU * (c.f * (x - x0) / 190 - .4 * t);
@@ -1083,11 +1084,11 @@ SIM.gauss = function(fig){
       }
     }
     texto(g, cav ? 'raio paralelo volta pelo F · raio pelo F volta paralelo · raio no V volta simétrico'
-      : 'no convexo, F e C ficam atrás: os raios refletidos parecem vir do F', 20, h - 78, COR.folha2, 16);
+      : 'no convexo, F e C ficam atrás do espelho: os prolongamentos dos raios refletidos se cruzam na imagem', 20, h - 78, COR.folha2, 16);
   });
   function rot(){
     var f = tipo === 'concavo' ? 1 : -1, im = Fisica.imagemEspelho(f, pf), s;
-    s = (tipo === 'concavo' ? 'côncavo' : 'convexo') + ' · f = ' + (f > 0 ? '+' : '−') + fmt(fpx / 10) + ' cm · p = ' + fmt(pf * fpx / 10) + ' cm\n';
+    s = (tipo === 'concavo' ? 'côncavo' : 'convexo') + ' · f = ' + (f > 0 ? '+' : '−') + fmt(fpx / 10) + ' cm · p = ' + fmt(pf * fpx / 10, 1) + ' cm\n';
     if (im.impropria) s += 'objeto no foco: raios saem paralelos\nimagem imprópria (no infinito)';
     else s += 'p′ = ' + (im.pl < 0 ? '−' : '') + fmt(Math.abs(im.pl) * fpx / 10, 1) + ' cm · A = ' + (im.A < 0 ? '−' : '+') + fmt(Math.abs(im.A), 2) + '\n' +
       (im.real ? 'real' : 'virtual') + ', ' + (im.direita ? 'direita' : 'invertida') + ', ' + im.tamanho +

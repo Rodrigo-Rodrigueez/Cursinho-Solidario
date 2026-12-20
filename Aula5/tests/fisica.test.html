@@ -1,0 +1,213 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Testes — física do deck de eletricidade</title>
+<!--
+  Roda o bloco <script id="fisica"> do deck MONTADO (slides_eletricidade.html),
+  isolado, e confere as invariantes físicas que as pranchas mostram e as
+  respostas das questões do ENEM resolvidas no deck.
+
+  brave --headless=new --allow-file-access-from-files \
+        --virtual-time-budget=3000 --dump-dom tests/fisica.test.html
+  (ou: make testes). Cada linha sai como "ok ..." ou "FALHOU ...".
+-->
+<pre id="saida">rodando…</pre>
+<script>
+var linhas = [], falhas = 0;
+function teste(nome, fn){
+  try { fn(); linhas.push('ok      ' + nome); }
+  catch (e){ falhas++; linhas.push('FALHOU  ' + nome + ' — ' + e.message); }
+}
+function certo(c, msg){ if (!c) throw new Error(msg || 'asserção falsa'); }
+function perto(a, b, tol, msg){
+  if (Math.abs(a - b) > (tol || 1e-9)) throw new Error((msg || '') + ' esperado ' + b + ', veio ' + a);
+}
+
+var xhr = new XMLHttpRequest();
+xhr.open('GET', '../slides_eletricidade.html', false);
+xhr.send();
+var html = xhr.responseText;
+var m = html.match(/<script id="fisica">([\s\S]*?)<\/script>/);
+certo(m, 'bloco fisica não encontrado no deck');
+var Fisica = new Function(m[1] + '\nreturn Fisica;')();
+
+/* ---------- eletrostatica ---------- */
+teste('carga é quantizada: 2 elétrons a menos = +3,2 × 10⁻¹⁹ C', function(){
+  perto(Fisica.carga(2), 3.2e-19, 1e-30);
+  perto(Fisica.cargaCorpo(6, 8), -3.2e-19, 1e-30);
+});
+teste('atrito: cargas iguais e opostas, total zero; cabelo perde para a borracha', function(){
+  var r = Fisica.atrito('cabelo', 'borracha', 4);
+  certo(r.cabelo > 0 && r.borracha < 0, 'sinais');
+  perto(r.cabelo + r.borracha, 0, 1e-30, 'conservação');
+  certo(Fisica.atrito('vidro', 'vidro', 3) === null, 'mesmo material não eletriza');
+});
+teste('contato entre esferas iguais divide a carga ao meio', function(){
+  var c = Fisica.contato(6, 0); perto(c[0], 3); perto(c[1], 3);
+});
+teste('Coulomb: dobrar a distância divide a força por 4; sinais iguais repelem', function(){
+  var f1 = Fisica.coulomb(1e-6, 2e-6, .1), f2 = Fisica.coulomb(1e-6, 2e-6, .2);
+  perto(f1 / f2, 4, 1e-9); certo(f1 > 0, 'repulsão');
+  certo(Fisica.coulomb(1e-6, -2e-6, .1) < 0, 'atração');
+});
+teste('polarização: neutro é ATRAÍDO por carga positiva e por negativa', function(){
+  [1e-6, -1e-6].forEach(function(Q){
+    [.05, .1, .2].forEach(function(d){
+      certo(Fisica.forcaPolarizada(Q, d, .01, 1e-20) < 0, 'Q=' + Q + ' d=' + d);
+    });
+  });
+  certo(Math.abs(Fisica.forcaPolarizada(1e-6, .05, .01, 1e-20)) > Math.abs(Fisica.forcaPolarizada(1e-6, .1, .01, 1e-20)), 'mais perto, mais forte');
+});
+teste('campo de carga positiva aponta para fora; de negativa, para dentro', function(){
+  var a = Fisica.campo([{x: 0, y: 0, q: 1}], 2, 0), b = Fisica.campo([{x: 0, y: 0, q: -1}], 2, 0);
+  certo(a[0] > 0 && b[0] < 0);
+  perto(a[0], .25, 1e-12, '1/r²');
+});
+teste('gaiola: campo nulo dentro do cilindro condutor', function(){
+  [[0, 0], [.5, .3], [-.9, 0]].forEach(function(p){
+    var e = Fisica.campoCilindro(1, 1, p[0], p[1]); perto(e[0], 0); perto(e[1], 0);
+  });
+});
+teste('gaiola: na superfície o campo é perpendicular e vale 2E₀cos θ', function(){
+  for (var t = 0; t < 6.2; t += .37){
+    var x = Math.cos(t), y = Math.sin(t), e = Fisica.campoCilindro(1, 1, x * 1.000001, y * 1.000001);
+    perto(e[0] * (-y) + e[1] * x, 0, 1e-5, 'componente tangencial θ=' + t);
+    perto(e[0] * x + e[1] * y, Fisica.cargaInduzidaCilindro(t), 1e-5, 'radial θ=' + t);
+  }
+});
+teste('gaiola: longe do cilindro o campo volta a ser o uniforme', function(){
+  var e = Fisica.campoCilindro(1, 1, 40, 30); perto(e[0], 1, 1e-3); perto(e[1], 0, 1e-3);
+});
+
+/* ---------- eletrodinamica ---------- */
+teste('2ª lei de Ohm: dobrar o comprimento dobra R; dobrar a área divide por 2', function(){
+  var R = Fisica.resistenciaFio(1.7e-8, 10, 1e-6);
+  perto(Fisica.resistenciaFio(1.7e-8, 20, 1e-6) / R, 2, 1e-9);
+  perto(Fisica.resistenciaFio(1.7e-8, 10, 2e-6) / R, .5, 1e-9);
+});
+teste('série soma; paralelo de dois iguais dá a metade; paralelo é menor que o menor', function(){
+  perto(Fisica.serie([10, 20, 30]), 60);
+  perto(Fisica.paralelo([10, 10]), 5);
+  certo(Fisica.paralelo([10, 40, 100]) < 10);
+  certo(Fisica.paralelo([Infinity, Infinity]) === Infinity, 'tudo aberto');
+});
+teste('série: queimar uma lâmpada apaga todas', function(){
+  var c = Fisica.circuitoSerie(12, [12, Infinity, 12]);
+  perto(c.i, 0); certo(c.P.every(function(p){ return p === 0; }));
+  perto(c.U[1], 12, 1e-9, 'a tensão toda fica no aberto');
+});
+teste('série: mais lâmpadas, cada uma brilha menos', function(){
+  var p2 = Fisica.circuitoSerie(12, [12, 12]).P[0], p3 = Fisica.circuitoSerie(12, [12, 12, 12]).P[0];
+  certo(p3 < p2);
+});
+teste('paralelo: queimar uma não muda as outras; a corrente total cai', function(){
+  var a = Fisica.circuitoParalelo(12, [12, 12, 12]), b = Fisica.circuitoParalelo(12, [12, Infinity, 12]);
+  perto(a.P[0], b.P[0]); certo(b.i < a.i);
+});
+teste('misto: queimar uma do paralelo apaga um pouco a de série e acende mais a outra', function(){
+  var a = Fisica.circuitoMisto(12, 12, 12, 12), b = Fisica.circuitoMisto(12, 12, 12, Infinity);
+  certo(b.P1 < a.P1, 'L1 menos'); certo(b.P2 > a.P2, 'L2 mais');
+  perto(a.U1 + a.Up, 12, 1e-9, 'tensões somam U');
+});
+teste('gerador: U = ε − r·i; em curto, i = ε/r', function(){
+  var g = Fisica.gerador(12, 1, 5);
+  perto(g.i, 2); perto(g.U, 10); perto(Fisica.gerador(12, 1, 1e-12).i, g.icc, 1e-6);
+});
+teste('pilhas: invertida subtrai a fem, mas r continua somando', function(){
+  var p = Fisica.pilhasSerie([{eps: 1.5, r: .5}, {eps: 1.5, r: .5, invertida: true}, {eps: 1.5, r: .5}]);
+  perto(p.eps, 1.5); perto(p.r, 1.5);
+  var q = Fisica.pilhasParalelo(3, 1.5, .6); perto(q.eps, 1.5); perto(q.r, .2);
+});
+teste('potência: P = U·i = U²/R; chuveiro de 5 500 W, 30 min por dia, 30 dias = 82,5 kWh', function(){
+  perto(Fisica.potencia(220, 25), 5500); perto(Fisica.potenciaR(220, 220 * 220 / 5500), 5500, 1e-9);
+  perto(Fisica.kWh(5500, .5 * 30), 82.5, 1e-9);
+  perto(Fisica.kWh(9, 5 * 30), 1.35, 1e-9);
+  perto(Fisica.kWh(1000, 4), 4, 1e-9); perto(Fisica.kWh(100, 5 * 30), 15, 1e-9);
+  perto(Fisica.kWh(5500, 15) / Fisica.kWh(9, 150), 61.1, .05, 'chuveiro = 61 LEDs');
+});
+teste('chuveiro: na mesma tensão, R menor = mais potência (posição inverno)', function(){
+  certo(Fisica.potenciaR(220, 8) > Fisica.potenciaR(220, 12));
+});
+
+/* ---------- as questoes do deck ---------- */
+teste('ENEM 2025 Q104: campo para cima, elétron empurrado para baixo, ponto 2 (resposta B)', function(){
+  var F = Fisica.forcaCampo(-Fisica.E, [0, 1e4]);      /* y para cima */
+  certo(F[1] < 0 && F[0] === 0, 'força para baixo, sem componente lateral');
+  certo(Fisica.forcaCampo(Fisica.E, [0, 1e4])[1] > 0, 'um próton iria para cima');
+});
+teste('ENEM 2025 Q113: fonte 20% acima → resistor de 0,2 R_C em série (resposta E)', function(){
+  var Rc = 50, U = 10;
+  perto(Fisica.divisor(1.2 * U, [Rc, .2 * Rc], 0, 1), U, 1e-9, 'série 0,2 R_C deixa U no aparelho');
+  perto(Fisica.divisor(1.2 * U, [Rc, 1.2 * Rc], 0, 1), 1.2 * U / 2.2, 1e-9, '1,2 R_C deixaria pouco');
+  /* em paralelo com a fonte ideal, o aparelho continua com 1,2 U: nao adianta */
+  perto(Fisica.circuitoParalelo(1.2 * U, [Rc, .2 * Rc]).P[0], Fisica.potenciaR(1.2 * U, Rc), 1e-9);
+});
+teste('ENEM 2025 Q125: 3 placas em série, ε = 120 V e r = 2,4 Ω (resposta B)', function(){
+  var r = (40 - 34) / 7.5; perto(r, .8, 1e-12);
+  var n = 1; while (34 * n < 95) n++;
+  certo(n === 3 && 34 * n <= 105, 'menor número de placas: ' + n);
+  var p = Fisica.pilhasSerie([1, 2, 3].map(function(){ return {eps: 40, r: r}; }));
+  perto(p.eps, 120, 1e-9); perto(p.r, 2.4, 1e-9);
+  perto(Fisica.gerador(p.eps, p.r, 102 / 7.5).U, 102, 1e-9, 'a bomba recebe 102 V');
+});
+teste('ENEM 2022 Q99: R = U/i ordena as rotas 1, 2, 3 (resposta A)', function(){
+  var R = [[510, 4], [608, 4], [575, 3]].map(function(v){ return v[0] / v[1]; });
+  certo(R[0] < R[1] && R[1] < R[2]);
+});
+teste('ENEM 2020 Q106: 60 A·h em 5 dias = 0,5 A (resposta B)', function(){
+  perto(Fisica.corrente(60, 5 * 24), .5, 1e-12);
+});
+teste('ENEM 2023 Q98: L₂ queima, L₁ e L₃ ficam menos intensas (resposta C)', function(){
+  /* tres conjuntos (lampada // R) em serie; lampada = R */
+  var R = 10, U = 30, conj = Fisica.paralelo([R, R]);
+  var antes = Fisica.circuitoSerie(U, [conj, conj, conj]), depois = Fisica.circuitoSerie(U, [conj, R, conj]);
+  var pLamp = function(c){ return c.U[0] * c.U[0] / R; };
+  certo(pLamp(depois) < pLamp(antes));
+});
+teste('escada: a lâmpada acende com os dois interruptores na mesma posição', function(){
+  var acesa = function(a, b){ return Fisica.acesas(Fisica.ESCADA, {S1: a, S2: b}).acesas.length === 1; };
+  certo(acesa('A', 'A') && acesa('C', 'C'), 'iguais acende');
+  certo(!acesa('A', 'C') && !acesa('C', 'A'), 'diferentes apaga');
+});
+teste('interruptor: + ligado direto no − é curto, nada acende', function(){
+  var r = Fisica.acesas({fios: [['+', 'B']], chaves: {S: ['-', 'B', 'x']}, lampadas: {L: ['+', '-']}, mais: '+', menos: '-'}, {S: 'A'});
+  certo(r.curto && r.acesas.length === 0);
+});
+teste('ENEM 2021 Q105: só o circuito D acende as três, uma de cada vez (resposta D)', function(){
+  /* T: fio de cima (+ e o topo das lampadas); N: polo −; v, r, z: pe de cada lampada */
+  var base = [['v', 'A1'], ['r', 'A2']];
+  var ALT = {
+    A: base.concat([['N', 'B1'], ['z', 'B2'], ['C1', 'A2']]),
+    B: base.concat([['N', 'B1'], ['z', 'B2'], ['C1', 'C2']]),
+    C: base.concat([['N', 'B1'], ['N', 'B2'], ['z', 'N']]),
+    D: base.concat([['N', 'B1'], ['C1', 'B2'], ['z', 'C2']]),
+    E: base.concat([['A1', 'A2'], ['N', 'B1'], ['z', 'B2'], ['C1', 'C2']])
+  };
+  var ok = Object.keys(ALT).filter(function(k){
+    var rede = {fios: ALT[k], chaves: {S1: ['A1', 'B1', 'C1'], S2: ['A2', 'B2', 'C2']},
+      lampadas: {verde: ['T', 'v'], vermelha: ['T', 'r'], azul: ['T', 'z']}, mais: 'T', menos: 'N'};
+    var vistas = {}, umaSo = true;
+    ['A', 'C'].forEach(function(a){ ['A', 'C'].forEach(function(b){
+      var l = Fisica.acesas(rede, {S1: a, S2: b}).acesas;
+      if (l.length > 1) umaSo = false;
+      l.forEach(function(n){ vistas[n] = 1; });
+    }); });
+    return umaSo && Object.keys(vistas).length === 3;
+  });
+  certo(ok.join() === 'D', 'satisfazem: ' + ok.join());
+});
+teste('ENEM 2022 Q133: uma pilha invertida → 0,25 A (resposta A)', function(){
+  var p = Fisica.pilhasSerie([{eps: 1.5, r: .5}, {eps: 1.5, r: .5, invertida: true}, {eps: 1.5, r: .5}]);
+  var Rl = 4.5 * 4.5 / 4.5;                                    /* R = U²/P */
+  perto(Fisica.gerador(p.eps, p.r, Rl).i, .25, 1e-12);
+});
+teste('ENEM 2022 Q119: só as duas baterias em série dão parada respiratória (resposta A)', function(){
+  var i1 = Fisica.ohm(12, 1000), i2 = Fisica.ohm(Fisica.pilhasSerie([{eps: 12, r: 0}, {eps: 12, r: 0}]).eps, 1000);
+  certo(i1 >= .010 && i1 < .020, 'uma bateria: só contrações');
+  certo(i2 >= .020 && i2 < .100, 'duas em série: parada respiratória');
+  var inv = Fisica.pilhasSerie([{eps: 12, r: 0}, {eps: 12, r: 0, invertida: true}]).eps;
+  perto(inv, 0, 1e-12, 'invertidas se anulam');
+});
+
+document.getElementById('saida').textContent =
+  linhas.join('\n') + '\n\n' + (falhas ? falhas + ' FALHA(S)' : 'TODOS OS TESTES PASSARAM');
+</script>

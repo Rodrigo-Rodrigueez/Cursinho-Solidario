@@ -231,9 +231,6 @@ table.rot{border-collapse:collapse;width:100%;font-size:24px}
   background:#111;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;
 }
 .qleg{display:flex;flex-direction:column;gap:16px;min-width:0}
-.qleg .fonte{font-family:var(--mono);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--traco)}
-.qleg .cobra{font-size:24px;line-height:1.38;margin:0}
-.qleg .tempo{font-family:var(--mono);font-size:17px;color:var(--folha-2)}
 /* resolucao em passos (sequencia real: numeracao faz sentido) */
 .qgrid.resolve{grid-template-columns:minmax(0,1fr) 480px}
 .qgrid.resolve .qleg{gap:12px}
@@ -262,10 +259,8 @@ ol.passos .eq{display:block;font-family:var(--serif);font-size:22px;color:var(--
 .qgrid.larga{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:22px}
 .qgrid.larga .papel{justify-self:center;align-self:start}
 .qgrid.larga .papel img{max-height:520px}
-.qgrid.larga .qleg{display:grid;grid-template-columns:360px 1fr;gap:6px 40px;align-content:start}
-.qgrid.larga .qleg > .fonte,.qgrid.larga .qleg > .cobra,.qgrid.larga .qleg > .tempo{grid-column:1}
-.qgrid.larga .resp{grid-column:2;grid-row:1 / span 3;border-top:0;padding-top:0;border-left:1px solid rgba(143,179,212,.35);padding-left:32px;
-  display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-content:start}
+.qgrid.larga .qleg{display:grid;grid-template-columns:1fr;align-content:start}
+.qgrid.larga .resp{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-content:start}
 .qgrid.larga .resp .carimbo{grid-row:1 / span 3}
 
 /* --- resumo final --- */
@@ -422,9 +417,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid larga">
     <div class="papel"><img data-img="q2025_126" alt="ENEM 2025, questão 126: controle remoto de TV e de drone"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: onde cada aparelho fica no espectro, e por quê.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>D</b></div>
         <p><b>TV</b>: precisa estar perto e sem obstáculo. É o <b>infravermelho</b>, que se comporta como luz e é bloqueado.</p>
@@ -483,9 +475,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2023_091" alt="ENEM 2023, questão 91: telefone de lata do Cebolinha e do Cascão"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: o que muda na onda quando ela perde energia no caminho.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>C</b></div>
         <p>Barbante mais longo dissipa mais energia. Energia é <b>amplitude</b>: o som chega mais fraco.</p>
@@ -500,9 +489,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid resolve">
     <div class="papel"><img data-img="q2022_095" alt="ENEM 2022, questão 95: som da queda do gelo detectado na água e no ar"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: a mesma distância percorrida com duas velocidades.</p>
-      <div class="tempo">tempo sugerido · 5 min</div>
       <ol class="passos">
         <li data-step="1"><b>Leia o gráfico.</b> O mesmo "desenho" de sinal aparece em A perto de 220 s e em B perto de 232 s. O som chega ao ar <b>12 s depois</b>.</li>
         <li data-step="2"><b>Monte a equação.</b> Os dois percorrem a mesma distância L. Tempo = distância ÷ velocidade:
@@ -618,9 +604,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2020_094" alt="ENEM 2020, questão 94: fone de ouvido com cancelamento de ruído"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: identificar o fenômeno pelo efeito.</p>
-      <div class="tempo">tempo sugerido · 2 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>B</b></div>
         <p>O fone capta o ruído e emite uma onda <b>igual e invertida</b>. Crista encontra vale e a soma é zero: <b>interferência destrutiva</b>.</p>
@@ -635,9 +618,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2025_128" alt="ENEM 2025, questão 128: carros elétricos e rádio AM"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: a mesma ideia do fone, escrita com outras palavras.</p>
-      <div class="tempo">tempo sugerido · 2 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>E</b></div>
         <p>"Dois sinais que colidem e se cancelam" com o <b>mesmo comprimento de onda</b>: é a definição de <b>interferência</b> destrutiva.</p>
@@ -652,9 +632,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid larga">
     <div class="papel"><img data-img="q2023_092" alt="ENEM 2023, questão 92: laser de CD e DVD e difração"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: difração depende de λ, e onde está o menor λ no espectro.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>A</b></div>
         <p>Cavidade menor exige λ menor para não difratar. Das opções, o menor comprimento de onda é o <b>violeta</b>.</p>
@@ -693,7 +670,7 @@ propaga em c = 300 000 km/s</div>
     <aside class="leg">
       <ul>
         <li><b>Altura</b> é a <b>frequência</b>: agudo (f alta) ou grave (f baixa). Não é volume!</li>
-        <li><b>Intensidade</b> é a <b>amplitude</b>: forte ou fraco.</li>
+        <li><b>Intensidade</b> está ligada à <b>amplitude</b> (I ∝ A²): som forte ou fraco.</li>
         <li><b>Timbre</b> é a <b>forma</b> da onda: é por ele que você distingue violão de flauta na mesma nota.</li>
       </ul>
       <p class="cuidado">"Fala baixo!" no dia a dia quer dizer volume. Em física, <b>baixo = grave</b>.</p>
@@ -714,7 +691,7 @@ propaga em c = 300 000 km/s</div>
         <span class="s">I<sub>0</sub></span><span>limiar da audição</span><span class="u">10⁻¹² W/m²</span>
       </div>
       <p><b>+10 dB = 10 vezes</b> mais intensidade. De 60 para 80 dB, a intensidade fica 100 vezes maior.</p>
-      <p class="nota">Acima de 85 dB por horas seguidas já lesa o ouvido.</p>
+      <p class="nota">Acima de 85 dB por horas seguidas, o ouvido já pode ser lesado.</p>
     </aside>
   </div>
 </section>
@@ -724,9 +701,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2024_115" alt="ENEM 2024, questão 115: nível sonoro da fala do professor na sala"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno cinza</div>
-      <p class="cobra">Cobra: ler um gráfico de dB e interpretar "5 dB acima".</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>A</b></div>
         <p class="eq">45 dB + 5 dB = 50 dB</p>
@@ -742,9 +716,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2021_134" alt="ENEM 2021, questão 134: sino dos ventos com barras de comprimentos diferentes"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: o que depende do meio (v) e o que depende do tamanho (f).</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>D</b></div>
         <p>Mesmo material: a <b>mesma velocidade</b>, v<sub>1</sub> = v<sub>2</sub>.</p>
@@ -783,9 +754,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2024_130" alt="ENEM 2024, questão 130: ambulância, sirene e radar"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno cinza</div>
-      <p class="cobra">Cobra: Doppler duas vezes, no som e no radar.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>D</b></div>
         <p><b>Sirene</b>: a fonte se aproxima, então o som fica <b>mais agudo</b>.</p>
@@ -819,9 +787,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2021_115" alt="ENEM 2021, questão 115: pigmentos das folhas e espectro de absorção"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: cor refletida é o complemento da cor absorvida.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>A</b></div>
         <p>O caroteno aparece <b>amarelo-alaranjado</b>, e isso é o que ele reflete.</p>
@@ -886,7 +851,7 @@ propaga em c = 300 000 km/s</div>
       </div>
     </figure>
     <aside class="leg">
-      <p class="ideia">Dois raios bastam: onde eles se <em>cruzam</em>, está a imagem.</p>
+      <p class="ideia">Dois raios bastam: onde eles (ou seus prolongamentos) se <em>cruzam</em>, está a imagem.</p>
       <ul>
         <li>Paralelo ao eixo → volta pelo <b>foco</b>.</li>
         <li>Pelo foco → volta <b>paralelo</b>.</li>
@@ -919,14 +884,14 @@ propaga em c = 300 000 km/s</div>
       </table>
     </div>
     <aside class="leg">
-      <p class="ideia">Imagem <em>real</em> é sempre invertida; <em>virtual</em> é sempre direita.</p>
+      <p class="ideia">Num espelho, imagem <em>real</em> é sempre invertida; <em>virtual</em> é sempre direita.</p>
       <p class="sec">Exemplo: objeto a 30 cm de um espelho côncavo com f = 20 cm.</p>
       <ol class="passos">
         <li data-step="1">Gauss: <span class="eq">1/20 = 1/30 + 1/p′  →  p′ = 60 cm</span></li>
         <li data-step="2">Aumento: <span class="eq">A = −60/30 = −2</span></li>
         <li data-step="3">p′ &gt; 0 e A &lt; 0: <b>real, invertida e 2× maior</b>. Dá para projetar numa tela.</li>
       </ol>
-      <p class="nota">Espelho plano: se você anda até ele com velocidade v, sua imagem se aproxima de você com <b>2v</b>. Dois espelhos com ângulo α formam <b>N = 360°/α − 1</b> imagens.</p>
+      <p class="nota">Espelho plano: se você anda até ele com velocidade v, sua imagem se aproxima de você com <b>2v</b>. Dois espelhos com ângulo α formam <b>N = 360°/α − 1</b> imagens (quando 360°/α é inteiro).</p>
     </aside>
   </div>
 </section>
@@ -936,9 +901,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2024_131" alt="ENEM 2024, questão 131: mirascópio com dois espelhos côncavos"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno cinza</div>
-      <p class="cobra">Cobra: imagem real de espelho côncavo e leitura do esquema.</p>
-      <div class="tempo">tempo sugerido · 4 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>C</b></div>
         <p>Os raios <b>se cruzam de verdade</b> na abertura, então a imagem é <b>real</b>: parece o objeto ali, mas a mão atravessa.</p>
@@ -983,9 +945,6 @@ propaga em c = 300 000 km/s</div>
       </ol>
     </div>
     <aside class="qleg">
-      <div class="fonte">1º dia · caderno azul · transcrita</div>
-      <p class="cobra">Cobra: de onde a luz sai e onde ela desvia.</p>
-      <div class="tempo">tempo sugerido · 2 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>E</b></div>
         <p>A luz sai do peixe, refrata ao passar da água para o ar e se afasta da normal. O olho prolonga o raio em linha reta e vê o peixe <b>mais acima</b>.</p>
@@ -1015,9 +974,6 @@ propaga em c = 300 000 km/s</div>
   <div class="qgrid">
     <div class="papel"><img data-img="q2022_096" alt="ENEM 2022, questão 96: garrafa PET com água iluminando uma casa"></div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno amarelo</div>
-      <p class="cobra">Cobra: qual fenômeno espalha a luz dentro da garrafa.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>E</b></div>
         <p>A luz do Sol entra na água da garrafa, <b>muda de meio e de direção</b>. A garrafa funciona como uma lente que espalha a luz para todos os lados dentro de casa.</p>
@@ -1065,9 +1021,6 @@ propaga em c = 300 000 km/s</div>
       </ol>
     </div>
     <aside class="qleg">
-      <div class="fonte">2º dia · caderno azul · transcrita</div>
-      <p class="cobra">Cobra: por que o olho erra o foco debaixo d’água.</p>
-      <div class="tempo">tempo sugerido · 3 min</div>
       <div class="resp" data-step="1">
         <div class="carimbo">resposta <b>D</b></div>
         <p>Na água, a córnea quase não refrata (n parecidos), e o foco cai atrás da retina. Com a pupila pequena, só entram raios <b>quase paralelos ao eixo</b>, que precisam de pouco desvio.</p>
